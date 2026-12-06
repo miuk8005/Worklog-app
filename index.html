@@ -1,1 +1,2666 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="(사)건사협 작업일지" />
+  <title>(사)건사협-건설기계사업자협의회 작업일지</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Crect width='260' height='260' rx='60' fill='%23ffffff'/%3E%3Ccircle cx='130' cy='62' r='28' fill='none' stroke='%231e3a8a' stroke-width='9' stroke-dasharray='11 6'/%3E%3Ccircle cx='92' cy='124' r='28' fill='none' stroke='%231e3a8a' stroke-width='9' stroke-dasharray='11 6'/%3E%3Ccircle cx='168' cy='124' r='28' fill='none' stroke='%231e3a8a' stroke-width='9' stroke-dasharray='11 6'/%3E%3Cpath d='M 46,154 Q 130,196 214,154 L 222,178 Q 130,222 38,178 Z' fill='%23fef3c7' stroke='%231e3a8a' stroke-width='4'/%3E%3C/svg%3E" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E%3Crect width='260' height='260' rx='60' fill='%23ffffff'/%3E%3Ccircle cx='130' cy='62' r='28' fill='none' stroke='%231e3a8a' stroke-width='9' stroke-dasharray='11 6'/%3E%3Ccircle cx='92' cy='124' r='28' fill='none' stroke='%231e3a8a' stroke-width='9' stroke-dasharray='11 6'/%3E%3Ccircle cx='168' cy='124' r='28' fill='none' stroke='%231e3a8a' stroke-width='9' stroke-dasharray='11 6'/%3E%3Cpath d='M 46,154 Q 130,196 214,154 L 222,178 Q 130,222 38,178 Z' fill='%23fef3c7' stroke='%231e3a8a' stroke-width='4'/%3E%3C/svg%3E" />
+  <link id="dynamic-manifest" rel="manifest" href="" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    * { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #f1f5f9; color: #0f172a; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .cal-cell { min-height: 76px; transition: all 0.12s ease; }
+    .cal-cell:active { transform: scale(0.97); }
+    .sig-pad { touch-action: none; cursor: crosshair; background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 14px 14px; }
+    .sig-pad-dark { touch-action: none; cursor: crosshair; background-color: #0f172a; background-image: radial-gradient(#334155 1px, transparent 1px); background-size: 16px 16px; }
+    .cert-capturing .no-capture { display: none !important; }
+    .cert-capturing .sig-pad { background-image: none !important; border-color: transparent !important; }
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area { position: fixed; left: 0; top: 0; width: 100%; background: #fff; padding: 16px; }
+    }
+  </style>
+</head>
+<body class="max-w-md mx-auto bg-slate-100 min-h-screen shadow-2xl relative pb-24">
 
+  <!-- ==================== 1. 로그인 화면 ==================== -->
+  <div id="login-screen" class="min-h-screen bg-slate-900 text-white flex flex-col justify-between p-6">
+    <div class="pt-4 text-center">
+      <div class="w-44 h-44 mx-auto mb-3 rounded-full shadow-2xl border-4 border-amber-400 flex items-center justify-center overflow-hidden" style="background-color:#ffffff;">
+        <svg id="official-emblem-svg" viewBox="0 0 260 260" class="w-full h-full block" style="background-color:#ffffff;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="260" height="260" fill="#ffffff"/>
+          <defs>
+            <g id="official-gear">
+              <path d="M-4,-42 L4,-42 L6,-34 L12,-32 L17,-38 L24,-34 L21,-26 L26,-21 L34,-24 L38,-17 L32,-12 L34,-6 L42,-4 L42,4 L34,6 L32,12 L38,17 L34,24 L26,21 L21,26 L24,34 L17,38 L12,32 L6,34 L4,42 L-4,42 L-6,34 L-12,32 L-17,38 L-24,34 L-21,26 L-26,21 L-34,24 L-38,17 L-32,12 L-34,6 L-42,4 L-42,-4 L-34,-6 L-32,-12 L-38,-17 L-34,-24 L-26,-21 L-21,-26 L-24,-34 L-17,-38 L-12,-32 L-6,-34 Z" fill="#1e3a8a"/>
+              <circle cx="0" cy="0" r="26" fill="#ffffff"/>
+              <circle cx="0" cy="0" r="10.5" fill="#1e3a8a"/>
+              <circle cx="0" cy="0" r="5" fill="#ffffff"/>
+              <rect x="-2.5" y="-27" width="5" height="54" fill="#1e3a8a"/>
+              <rect x="-2.5" y="-27" width="5" height="54" fill="#1e3a8a" transform="rotate(60)"/>
+              <rect x="-2.5" y="-27" width="5" height="54" fill="#1e3a8a" transform="rotate(120)"/>
+            </g>
+          </defs>
+
+          <path d="M 112,216 C 46,195 24,122 50,58 C 60,36 78,22 100,16" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 148,216 C 214,195 236,122 210,58 C 200,36 182,22 160,16" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
+
+          <g fill="#1e3a8a">
+            <path d="M 105,16 C 92,12 80,17 76,25 C 88,26 99,22 105,16 Z"/>
+            <path d="M 82,25 C 68,24 58,33 56,43 C 68,41 78,34 82,25 Z"/>
+            <path d="M 65,44 C 50,48 43,60 44,71 C 55,66 63,56 65,44 Z"/>
+            <path d="M 52,69 C 38,77 33,91 37,102 C 47,94 52,82 52,69 Z"/>
+            <path d="M 44,98 C 32,109 30,124 36,135 C 44,124 47,111 44,98 Z"/>
+            <path d="M 43,128 C 34,142 35,157 44,167 C 49,154 49,141 43,128 Z"/>
+            <path d="M 49,158 C 43,172 48,187 59,195 C 61,182 57,169 49,158 Z"/>
+            <path d="M 64,185 C 62,199 71,211 83,216 C 82,203 74,193 64,185 Z"/>
+            <path d="M 88,205 C 90,217 101,225 113,226 C 109,215 99,208 88,205 Z"/>
+            <path d="M 76,34 C 74,45 81,55 91,58 C 88,48 83,40 76,34 Z"/>
+            <path d="M 58,61 C 58,73 67,82 77,83 C 73,74 66,66 58,61 Z"/>
+            <path d="M 48,91 C 50,103 60,111 71,111 C 65,102 57,95 48,91 Z"/>
+            <path d="M 46,122 C 51,134 62,140 72,138 C 65,130 56,125 46,122 Z"/>
+            <path d="M 53,152 C 60,162 72,166 82,162 C 73,156 63,152 53,152 Z"/>
+            <path d="M 73,196 C 83,203 95,204 104,198 C 94,194 83,193 73,196 Z"/>
+          </g>
+
+          <g fill="#1a237e" transform="translate(260,0) scale(-1,1)">
+            <path d="M 105,16 C 92,12 80,17 76,25 C 88,26 99,22 105,16 Z"/>
+            <path d="M 82,25 C 68,24 58,33 56,43 C 68,41 78,34 82,25 Z"/>
+            <path d="M 65,44 C 50,48 43,60 44,71 C 55,66 63,56 65,44 Z"/>
+            <path d="M 52,69 C 38,77 33,91 37,102 C 47,94 52,82 52,69 Z"/>
+            <path d="M 44,98 C 32,109 30,124 36,135 C 44,124 47,111 44,98 Z"/>
+            <path d="M 43,128 C 34,142 35,157 44,167 C 49,154 49,141 43,128 Z"/>
+            <path d="M 49,158 C 43,172 48,187 59,195 C 61,182 57,169 49,158 Z"/>
+            <path d="M 64,185 C 62,199 71,211 83,216 C 82,203 74,193 64,185 Z"/>
+            <path d="M 88,205 C 90,217 101,225 113,226 C 109,215 99,208 88,205 Z"/>
+            <path d="M 76,34 C 74,45 81,55 91,58 C 88,48 83,40 76,34 Z"/>
+            <path d="M 58,61 C 58,73 67,82 77,83 C 73,74 66,66 58,61 Z"/>
+            <path d="M 48,91 C 50,103 60,111 71,111 C 65,102 57,95 48,91 Z"/>
+            <path d="M 46,122 C 51,134 62,140 72,138 C 65,130 56,125 46,122 Z"/>
+            <path d="M 53,152 C 60,162 72,166 82,162 C 73,156 63,152 53,152 Z"/>
+            <path d="M 73,196 C 83,203 95,204 104,198 C 94,194 83,193 73,196 Z"/>
+          </g>
+
+          <g fill="#1a237e">
+            <path d="M 126,222 C 114,212 102,216 104,226 C 112,228 120,226 126,222 Z"/>
+            <path d="M 134,222 C 146,212 158,216 156,226 C 148,228 140,226 134,222 Z"/>
+            <path d="M 125,225 L 106,242 L 116,240 L 120,246 L 129,227 Z"/>
+            <path d="M 135,225 L 154,242 L 144,240 L 140,246 L 131,227 Z"/>
+            <rect x="125" y="218" width="10" height="9" rx="3"/>
+          </g>
+
+          <use href="#official-gear" transform="translate(130, 54) scale(0.95)"/>
+          <use href="#official-gear" transform="translate(91, 119) scale(0.95)"/>
+          <use href="#official-gear" transform="translate(169, 119) scale(0.95)"/>
+
+          <path d="M 28,158 L 54,152 L 54,182 L 24,180 L 35,169 Z" fill="#fef3c7" stroke="#1e3a8a" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M 232,158 L 206,152 L 206,182 L 236,180 L 225,169 Z" fill="#fef3c7" stroke="#1e3a8a" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="48,184 64,191 64,180" fill="#1e3a8a"/>
+          <polygon points="212,184 196,191 196,180" fill="#1e3a8a"/>
+          <path d="M 42,147 Q 130,193 218,147 L 226,177 Q 130,225 34,177 Z" fill="#fef3c7" stroke="#1e3a8a" stroke-width="3.2" stroke-linejoin="round"/>
+
+          <text x="130" y="180" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="900" letter-spacing="-0.2" transform="rotate(2 130 180)">사단법인 건설기계사업자협의회</text>
+        </svg>
+      </div>
+      <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-2 border border-amber-400/30">
+        지회 관리자 승인 회원 전용
+      </span>
+      <h1 class="text-xl font-extrabold tracking-tight leading-snug text-white">
+        (사)건사협-건설기계사업자협의회<br/>
+        <span class="text-amber-400">작업일지 &amp; 거래명세서</span>
+      </h1>
+      <p class="text-slate-400 text-xs mt-1.5">소속 지회 사무장·관리자에게 발급받은 아이디(휴대폰번호)로 로그인하세요.</p>
+    </div>
+
+    <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 space-y-3.5 shadow-xl my-3">
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">아이디 (휴대폰 번호 숫자만)</label>
+        <input id="login-id" type="tel" placeholder="예: 01057138005" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-600 text-white text-lg font-bold focus:outline-none focus:border-amber-400" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">비밀번호 (숫자 4자리)</label>
+        <input id="login-pw" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-600 text-white text-lg font-bold tracking-widest focus:outline-none focus:border-amber-400" />
+      </div>
+
+      <button onclick="handleLogin()" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-slate-950 font-extrabold text-lg shadow-lg transition">
+        로그인하기
+      </button>
+
+      <div class="pt-2.5 border-t border-slate-700">
+        <p class="text-[11px] text-slate-400 text-center mb-2">▼ 바로 눌러서 기능 체험하기</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="quickDemoLogin('member')" class="py-3 px-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-extrabold text-slate-100 border border-slate-600">
+            🚜 일반회원 체험
+          </button>
+          <button onclick="quickDemoLogin('branch_admin')" class="py-3 px-2 rounded-xl bg-blue-900/80 hover:bg-blue-800 text-xs font-extrabold text-white border border-blue-500/50">
+            🔑 관리자 모드 체험
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center text-[11px] text-slate-500 pb-2">
+      ※ 외부 임의 가입 불가 · 각 지회별 관리자 3명 승인 전용
+    </p>
+  </div>
+
+  <!-- ==================== 2. 메인 앱 컨테이너 ==================== -->
+  <div id="main-app" class="hidden">
+    <header class="sticky top-0 z-30 bg-slate-900 text-white px-3 py-2.5 flex items-center justify-between shadow-md gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <button onclick="goBackStep()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-amber-300 shrink-0 active:scale-95">
+          ← 뒤로
+        </button>
+        <div class="w-8 h-8 rounded-full bg-white p-0.5 shrink-0 flex items-center justify-center">
+          <svg viewBox="0 0 260 250" class="w-full h-full">
+            <path d="M 112,216 C 48,195 26,122 52,58 C 62,36 80,22 102,16" fill="none" stroke="#22267b" stroke-width="4"/>
+            <path d="M 148,216 C 212,195 234,122 208,58 C 198,36 180,22 158,16" fill="none" stroke="#22267b" stroke-width="4"/>
+            <circle cx="130" cy="58" r="30" fill="none" stroke="#22267b" stroke-width="9" stroke-dasharray="10 6"/>
+            <circle cx="92" cy="124" r="30" fill="none" stroke="#22267b" stroke-width="9" stroke-dasharray="10 6"/>
+            <circle cx="168" cy="124" r="30" fill="none" stroke="#22267b" stroke-width="9" stroke-dasharray="10 6"/>
+            <path d="M 55,156 Q 130,196 205,156 L 214,176 Q 130,220 46,176 Z" fill="#ffffff" stroke="#22267b" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-xs font-extrabold truncate leading-tight">(사)건사협 작업일지</h1>
+          <p id="header-user-badge" class="text-[10px] text-amber-300 font-semibold truncate">경북 의성군지회 · 박민욱</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="openMyBizModal()" class="px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200">
+          내 업체정보
+        </button>
+        <button onclick="logout()" class="px-2 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[11px] font-bold text-rose-300">
+          로그아웃
+        </button>
+      </div>
+    </header>
+
+    <section id="tab-calendar" class="p-3 space-y-3">
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 flex items-center justify-between">
+        <button onclick="changeMonth(-1)" class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-lg text-slate-700">◀</button>
+        <div class="text-center">
+          <div id="cal-month-title" class="text-xl font-extrabold text-slate-900">2026년 12월</div>
+          <div id="cal-month-summary" class="text-xs font-bold text-blue-700 mt-0.5">작업 0건 · 합계 0원</div>
+        </div>
+        <button onclick="changeMonth(1)" class="w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-lg text-slate-700">▶</button>
+      </div>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+        <span class="text-xs font-bold text-amber-900">👆 날짜를 누르면 작업일지 확인·수정·서명이 열립니다</span>
+        <button onclick="openWorkModal(todayStr())" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold shrink-0">
+          + 오늘입력
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="grid grid-cols-7 bg-slate-800 text-white text-center text-xs font-extrabold py-2">
+          <div class="text-rose-300">일</div>
+          <div>월</div>
+          <div>화</div>
+          <div>수</div>
+          <div>목</div>
+          <div>금</div>
+          <div class="text-sky-300">토</div>
+        </div>
+        <div id="calendar-grid" class="grid grid-cols-7 divide-x divide-y divide-slate-200 bg-white"></div>
+      </div>
+    </section>
+
+    <section id="tab-statement" class="hidden p-3 space-y-3">
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
+        <h2 class="text-base font-extrabold text-slate-900">🧾 거래명세서 자동 생성</h2>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">거래처(업체명) 선택</label>
+            <select id="stmt-company" onchange="renderStatement()" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 bg-white font-extrabold text-sm text-slate-900"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">청구 기준월</label>
+            <input id="stmt-month" type="month" onchange="renderStatement()" class="w-full px-3 py-2.5 rounded-xl border-2 border-slate-300 bg-white font-extrabold text-sm text-slate-900" />
+          </div>
+        </div>
+      </div>
+
+      <div id="statement-capture-area" class="bg-white p-3.5 shadow-md border-2 border-slate-900 space-y-2 text-slate-900">
+        <div class="flex items-end justify-between pb-1">
+          <div class="text-xs font-bold border-b border-slate-900 pb-0.5 pr-8">
+            NO. <span id="stmt-doc-no" class="font-mono"></span>
+          </div>
+          <h3 class="text-xl font-black tracking-[0.35em] text-slate-900">거 래 명 세 서</h3>
+          <div id="stmt-count-label" class="text-[10px] font-bold text-slate-500">0건</div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-1 items-stretch">
+          <div class="col-span-4 flex flex-col justify-between py-1.5 pr-1">
+            <div id="stmt-date-label" class="text-[10.5px] font-extrabold tracking-tight text-slate-900 whitespace-nowrap">2026 년 12 월 31 일</div>
+            <div class="border-b-2 border-slate-900 py-2 flex items-baseline justify-between gap-0.5">
+              <span id="stmt-client-name" class="text-[13px] font-black text-slate-900 leading-normal break-keep">-</span>
+              <span class="text-[11px] font-bold text-slate-800 shrink-0">귀하</span>
+            </div>
+            <div class="text-[10px] font-bold text-slate-800">아래와 같이 계산합니다.</div>
+          </div>
+
+          <div class="col-span-8">
+            <table class="w-full table-fixed border-collapse border border-slate-900 text-[8.5px] leading-none">
+              <colgroup>
+                <col style="width: 7%;" />
+                <col style="width: 22%;" />
+                <col style="width: 28%;" />
+                <col style="width: 12%;" />
+                <col style="width: 31%;" />
+              </colgroup>
+              <tr>
+                <th rowspan="5" class="border border-slate-900 bg-slate-50 text-center align-middle font-extrabold leading-snug py-1">공<br/>급<br/>자</th>
+                <th class="border border-slate-900 bg-slate-50 py-1.5 px-0.5 text-center align-middle font-bold whitespace-nowrap">등록번호</th>
+                <td id="stmt-sup-regno" colspan="3" class="border border-slate-900 py-1.5 px-1 text-center align-middle font-extrabold tracking-wide whitespace-nowrap">308-27-0018</td>
+              </tr>
+              <tr>
+                <th class="border border-slate-900 bg-slate-50 py-1.5 px-0.5 text-center align-middle font-bold whitespace-nowrap">상호(법인명)</th>
+                <td id="stmt-sup-company" class="border border-slate-900 py-1.5 px-0.5 text-center align-middle font-extrabold whitespace-nowrap">강산종합건기</td>
+                <th class="border border-slate-900 bg-slate-50 py-1.5 px-0.5 text-center align-middle font-bold whitespace-nowrap">성명</th>
+                <td class="border border-slate-900 py-1.5 px-0.5 text-center align-middle font-extrabold whitespace-nowrap">
+                  <span class="inline-flex items-center justify-center">
+                    <span id="stmt-sup-owner">박민욱</span>
+                    <span class="relative inline-flex items-center justify-center ml-0.5 text-slate-700 font-bold">
+                      (인)
+                      <span id="stmt-stamp-box" class="pointer-events-none select-none inline-flex items-center justify-center w-5 h-5 opacity-90" style="position:absolute; left:50%; top:50%; transform:translate(-50%, -50%) rotate(-4deg);"></span>
+                    </span>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <th class="border border-slate-900 bg-slate-50 py-1.5 px-0.5 text-center align-middle font-bold whitespace-nowrap">사업장주소</th>
+                <td id="stmt-sup-addr" colspan="3" class="border border-slate-900 py-1.5 px-1.5 text-left align-middle font-semibold whitespace-nowrap">경북 상주시 식산로 96</td>
+              </tr>
+              <tr>
+                <th class="border border-slate-900 bg-slate-50 py-1.5 px-0.5 text-center align-middle font-bold whitespace-nowrap">업 태</th>
+                <td id="stmt-sup-biztype" class="border border-slate-900 py-1.5 px-0.5 text-center align-middle font-semibold whitespace-nowrap">건설업</td>
+                <th class="border border-slate-900 bg-slate-50 py-1.5 px-0.5 text-center align-middle font-bold whitespace-nowrap">종목</th>
+                <td id="stmt-sup-bizitem" class="border border-slate-900 py-1.5 px-0.5 text-center align-middle font-semibold whitespace-nowrap">건설기계임대업</td>
+              </tr>
+              <tr>
+                <th class="border border-slate-900 bg-slate-50 py-1.5 px-0.5 text-center align-middle font-bold whitespace-nowrap">전화번호</th>
+                <td id="stmt-sup-phone" colspan="3" class="border border-slate-900 py-1.5 px-1 text-center align-middle font-extrabold whitespace-nowrap">010-5713-8005</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="border-y-2 border-slate-900 py-1.5 px-2 flex items-center justify-between bg-slate-50/70">
+          <span class="text-[11px] font-extrabold text-slate-800 whitespace-nowrap">(공급가액+세액) &nbsp; 금</span>
+          <div class="text-sm font-black text-slate-900 tracking-wide whitespace-nowrap">
+            <span id="stmt-top-raw">0</span> 원 &nbsp; ( ₩ <span id="stmt-top-formatted">0</span> )
+          </div>
+        </div>
+
+        <div>
+          <table class="w-full table-fixed text-[9.5px] border-collapse border border-slate-900">
+            <colgroup>
+              <col style="width: 11%;" />
+              <col style="width: 33%;" />
+              <col style="width: 11%;" />
+              <col style="width: 7%;" />
+              <col style="width: 13%;" />
+              <col style="width: 14%;" />
+              <col style="width: 11%;" />
+            </colgroup>
+            <thead>
+              <tr class="bg-slate-50 text-slate-900 font-extrabold text-center whitespace-nowrap">
+                <th class="border border-slate-900 py-1.5 px-0.5">일자</th>
+                <th class="border border-slate-900 py-1.5 px-1">품 목 명</th>
+                <th class="border border-slate-900 py-1.5 px-0.5">규 격</th>
+                <th class="border border-slate-900 py-1.5 px-0.5">수 량</th>
+                <th class="border border-slate-900 py-1.5 px-1 text-right">단 가</th>
+                <th class="border border-slate-900 py-1.5 px-1 text-right">공 급 가 액</th>
+                <th class="border border-slate-900 py-1.5 px-1 text-right">세 액</th>
+              </tr>
+            </thead>
+            <tbody id="stmt-tbody"></tbody>
+            <tfoot>
+              <tr class="bg-slate-100 font-extrabold text-slate-900 whitespace-nowrap">
+                <td colspan="5" class="border border-slate-900 py-1.5 px-2 text-center tracking-widest">합 계</td>
+                <td id="stmt-sum-supply" class="border border-slate-900 py-1.5 px-1 text-right">0</td>
+                <td id="stmt-sum-vat" class="border border-slate-900 py-1.5 px-1 text-right">0</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="border border-slate-900 px-2.5 py-2 flex items-center justify-between text-[10px] bg-slate-50">
+          <div>
+            <span class="font-extrabold text-slate-700">입금계좌:</span>
+            <span id="stmt-bank-info" class="font-extrabold text-blue-900 ml-1">농협 계좌번호 미등록 (내 업체정보에서 입력)</span>
+          </div>
+          <div class="font-bold text-slate-700 shrink-0">인수자 : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(인)</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2">
+        <button onclick="saveStatementAsImage()" class="w-full py-4 rounded-2xl bg-blue-700 hover:bg-blue-600 text-white font-extrabold text-base shadow-lg flex items-center justify-center gap-2">
+          🖼️ 명세서 사진(이미지)으로 저장하기
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="shareStatementImage()" class="py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow">
+            📤 카톡/문자 사진공유
+          </button>
+          <button onclick="sendStatementSmsText()" class="py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm shadow">
+            💬 문자(SMS) 청구발송
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-sales" class="hidden p-3 space-y-3">
+      <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-md space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold">📊 월간 매출현황 (회사별 통합)</h2>
+          <input id="sales-month-filter" type="month" onchange="renderSales()" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold text-amber-300" />
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-slate-800 rounded-xl p-2.5">
+            <div class="text-[10px] text-slate-400">공급가액 합계</div>
+            <div id="sales-supply-amt" class="text-xs font-extrabold text-white mt-0.5">0원</div>
+          </div>
+          <div class="bg-slate-800 rounded-xl p-2.5">
+            <div class="text-[10px] text-slate-400">세액(부가세)</div>
+            <div id="sales-vat-amt" class="text-xs font-extrabold text-sky-300 mt-0.5">0원</div>
+          </div>
+          <div class="bg-slate-800 rounded-xl p-2.5">
+            <div class="text-[10px] text-slate-400">총 매출합계</div>
+            <div id="sales-total-amt" class="text-sm font-extrabold text-amber-400 mt-0.5">0원</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
+        <h3 class="text-sm font-extrabold text-slate-900">🏢 거래처(회사)별 통합 매출현황</h3>
+        <div id="sales-company-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <section id="tab-members" class="hidden p-3 space-y-3">
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">📇 (사)건사협 회원명부</h2>
+            <p id="branch-admin-quota-badge" class="text-xs font-bold text-blue-700 mt-0.5">의성군지회 관리자 지정 현황: 3 / 3명</p>
+          </div>
+          <div id="member-admin-actions" class="flex gap-1.5">
+            <button onclick="openBulkModal()" class="px-2.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow-sm">
+              📥 일괄등록
+            </button>
+            <button onclick="openAddMemberModal()" class="px-2.5 py-2 rounded-xl bg-blue-700 text-white text-xs font-extrabold shadow-sm">
+              + 회원등록
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold text-slate-500 mb-1">① 광역시·도회 선택</div>
+          <div id="sido-scroll" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold text-slate-500 mb-1">② 시·군 지회 선택</div>
+          <div id="branch-scroll" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold text-slate-500 mb-1">③ 기종·분과별 선택</div>
+          <div id="division-scroll" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <input id="member-search" type="text" oninput="renderMembers()" placeholder="성명, 지역(안계면/의성읍), 기종, 전화번호 검색..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-blue-600" />
+      </div>
+
+      <div id="member-list-container" class="space-y-2.5"></div>
+    </section>
+
+    <section id="tab-market" class="hidden p-3 space-y-3">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-11 h-11 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 64 64" class="w-8 h-8">
+              <rect x="8" y="46" width="34" height="9" rx="4.5" fill="#1e293b"/>
+              <circle cx="14" cy="50.5" r="2.2" fill="#94a3b8"/>
+              <circle cx="25" cy="50.5" r="2.2" fill="#94a3b8"/>
+              <circle cx="36" cy="50.5" r="2.2" fill="#94a3b8"/>
+              <rect x="11" y="34" width="27" height="12" rx="3" fill="#f59e0b"/>
+              <path d="M14,34 L17,22 L28,22 L30,34 Z" fill="#0284c7"/>
+              <path d="M35,37 L46,16 L56,28 L51,31 L45,23 L38,39 Z" fill="#d97706"/>
+              <path d="M52,28 L60,31 L57,39 L49,36 Z" fill="#334155"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">회원 전용 굴삭기·부품 중고거래</h2>
+            <p class="text-xs text-slate-500 mt-0.5">굴삭기·덤프·버켓·브레이커 직거래 장터</p>
+          </div>
+        </div>
+        <button onclick="openMarketModal()" class="px-3 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold shadow shrink-0">
+          + 매물등록
+        </button>
+      </div>
+      <div id="market-list" class="space-y-2.5"></div>
+    </section>
+
+    <section id="tab-notice" class="hidden p-3 space-y-3">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">📢 협의회 및 지회 공지사항</h2>
+          <p id="notice-branch-subtitle" class="text-xs text-slate-500 mt-0.5">경북 의성군지회 주요 일정 및 단가 안내</p>
+        </div>
+        <button id="btn-add-notice" onclick="openNoticeModal()" class="px-3 py-2.5 rounded-xl bg-blue-700 text-white text-xs font-extrabold shadow">
+          + 공지등록
+        </button>
+      </div>
+      <div id="notice-list" class="space-y-2.5"></div>
+    </section>
+
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-slate-200 grid grid-cols-6 py-1.5 z-40 shadow-lg">
+      <button id="nav-calendar" onclick="switchTab('calendar')" class="flex flex-col items-center py-1 text-blue-700 font-extrabold">
+        <span class="text-lg">📅</span>
+        <span class="text-[10px] mt-0.5">작업달력</span>
+      </button>
+      <button id="nav-statement" onclick="switchTab('statement')" class="flex flex-col items-center py-1 text-slate-500 font-bold">
+        <span class="text-lg">🧾</span>
+        <span class="text-[10px] mt-0.5">명세서</span>
+      </button>
+      <button id="nav-sales" onclick="switchTab('sales')" class="flex flex-col items-center py-1 text-slate-500 font-bold">
+        <span class="text-lg">📊</span>
+        <span class="text-[10px] mt-0.5">매출현황</span>
+      </button>
+      <button id="nav-members" onclick="switchTab('members')" class="flex flex-col items-center py-1 text-slate-500 font-bold">
+        <span class="text-lg">📇</span>
+        <span class="text-[10px] mt-0.5">회원명부</span>
+      </button>
+      <button id="nav-market" onclick="switchTab('market')" class="flex flex-col items-center py-1 text-slate-500 font-bold">
+        <span class="h-6 flex items-center justify-center">
+          <svg viewBox="0 0 64 64" class="w-6 h-6">
+            <rect x="8" y="46" width="34" height="9" rx="4.5" fill="#1e293b"/>
+            <rect x="11" y="34" width="27" height="12" rx="3" fill="#f59e0b"/>
+            <path d="M14,34 L17,22 L28,22 L30,34 Z" fill="#0284c7"/>
+            <path d="M35,37 L46,16 L56,28 L51,31 L45,23 L38,39 Z" fill="#d97706"/>
+            <path d="M52,28 L60,31 L57,39 L49,36 Z" fill="#334155"/>
+          </svg>
+        </span>
+        <span class="text-[10px] mt-0.5">중고거래</span>
+      </button>
+      <button id="nav-notice" onclick="switchTab('notice')" class="flex flex-col items-center py-1 text-slate-500 font-bold">
+        <span class="text-lg">📢</span>
+        <span class="text-[10px] mt-0.5">공지사항</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== 모달 1~7 및 토스트 ==================== -->
+  <div id="work-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-end justify-center">
+    <div class="bg-white w-full max-w-md rounded-t-3xl p-5 max-h-[92vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <span class="text-xs font-bold text-blue-700">작업일지 등록 및 수정</span>
+          <h3 id="wm-date-title" class="text-xl font-extrabold text-slate-900">2026-12-02</h3>
+        </div>
+        <button onclick="goBackStep()" class="px-3 py-1.5 rounded-full bg-slate-100 font-extrabold text-xs text-slate-700">← 뒤로</button>
+      </div>
+
+      <div id="wm-existing-list" class="space-y-2"></div>
+
+      <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <div id="wm-form-mode-title" class="text-xs font-extrabold text-slate-700">+ 새 작업일지 기입</div>
+          <button type="button" id="wm-cancel-edit-btn" onclick="resetWorkFormOnly()" class="hidden text-[11px] font-bold text-rose-600 underline">수정 취소</button>
+        </div>
+        <input type="hidden" id="wm-edit-id" />
+        <input type="hidden" id="wm-date-val" />
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">1. 일자</label>
+          <input id="wm-date-input" type="date" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm font-extrabold text-slate-900" />
+        </div>
+
+        <div class="bg-white rounded-xl p-2.5 border border-slate-300 space-y-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">2. 업체명 (거래처) *</label>
+            <input id="wm-company" type="text" list="company-datalist" placeholder="예: 경인건설" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 bg-white text-sm font-extrabold" />
+            <datalist id="company-datalist"></datalist>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">현장대리인 성함</label>
+              <input id="wm-client-manager" type="text" placeholder="예: 김소장" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">현장대리인 연락처</label>
+              <input id="wm-client-phone" type="tel" placeholder="010-0000-0000" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-bold" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">3. 현장명</label>
+          <input id="wm-site" type="text" placeholder="예: 은척 블럭시공 현장" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm font-bold" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">4. 작업내용</label>
+          <input id="wm-detail" type="text" placeholder="예: 터파기 및 상차 작업" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm font-bold" />
+        </div>
+
+        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3 space-y-2">
+          <div class="text-[11px] font-extrabold text-blue-900">📋 공급자 기본정보 (기종/차량번호 · 성함 · 연락처)</div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-0.5">기종/차량번호</label>
+            <input id="wm-equip-no" type="text" placeholder="예: 03LC/002나6289" class="w-full px-3 py-2 rounded-lg border border-blue-200 bg-white text-xs font-extrabold text-slate-900" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-0.5">성함</label>
+              <input id="wm-owner-name" type="text" placeholder="예: 박민욱" class="w-full px-3 py-2 rounded-lg border border-blue-200 bg-white text-xs font-extrabold text-slate-900" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-0.5">연락처</label>
+              <input id="wm-owner-phone" type="tel" placeholder="010-5713-8005" class="w-full px-3 py-2 rounded-lg border border-blue-200 bg-white text-xs font-extrabold text-slate-900" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">5. 작업시간 구분 (4시간 단위)</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="btn-slot-full" onclick="selectWorkSlot('full')" class="py-2.5 px-1 rounded-xl border-2 border-blue-700 bg-blue-50 text-blue-900 font-extrabold text-xs text-center">
+              하루 (1일)<br/><span class="text-[10px] font-semibold">08:00~17:00</span>
+            </button>
+            <button type="button" id="btn-slot-am" onclick="selectWorkSlot('am')" class="py-2.5 px-1 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-extrabold text-xs text-center">
+              반나절 오전<br/><span class="text-[10px] font-semibold">08:00~12:00 (4h)</span>
+            </button>
+            <button type="button" id="btn-slot-pm" onclick="selectWorkSlot('pm')" class="py-2.5 px-1 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-extrabold text-xs text-center">
+              반나절 오후<br/><span class="text-[10px] font-semibold">13:00~17:00 (4h)</span>
+            </button>
+          </div>
+          <input type="hidden" id="wm-slot" value="full" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">6. 단가 직접 기입 (1일 기준 원)</label>
+          <input id="wm-unit-price" type="number" inputmode="numeric" oninput="recalcWorkAmount()" placeholder="단가를 직접 입력하세요" value="700000" class="w-full px-3.5 py-3 rounded-xl border-2 border-slate-300 bg-white text-lg font-extrabold text-right" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">7. 부가세 구분 선택</label>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" id="btn-vat-excl" onclick="selectVatMode('excl')" class="py-2.5 px-1 rounded-xl border-2 border-blue-700 bg-blue-50 text-blue-900 font-extrabold text-xs text-center">
+              부가세 별도<br/><span class="text-[10px] font-semibold">(+10% 추가)</span>
+            </button>
+            <button type="button" id="btn-vat-incl" onclick="selectVatMode('incl')" class="py-2.5 px-1 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-extrabold text-xs text-center">
+              부가세 포함<br/><span class="text-[10px] font-semibold">(단가 내 포함)</span>
+            </button>
+            <button type="button" id="btn-vat-none" onclick="selectVatMode('none')" class="py-2.5 px-1 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-extrabold text-xs text-center">
+              부가세 미포함<br/><span class="text-[10px] font-semibold">(세액 0원)</span>
+            </button>
+          </div>
+          <input type="hidden" id="wm-vat-mode" value="excl" />
+        </div>
+
+        <div class="bg-slate-900 text-white rounded-xl p-3 space-y-1 text-xs">
+          <div class="flex justify-between">
+            <span class="text-slate-400">공급가액</span>
+            <span id="wm-calc-supply" class="font-bold">700,000원</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">부가세 (세액)</span>
+            <span id="wm-calc-vat" class="font-bold text-sky-300">70,000원</span>
+          </div>
+          <div class="flex justify-between text-sm font-extrabold text-amber-400 pt-1 border-t border-slate-700">
+            <span>청구 합계</span>
+            <span id="wm-calc-total">770,000원</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="saveWorkLog(false)" class="py-3.5 rounded-xl bg-slate-800 text-white font-extrabold text-sm">
+            💾 일지 저장
+          </button>
+          <button type="button" onclick="saveWorkLog(true)" class="py-3.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-sm">
+            ✍️ 저장 후 작업확인서
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-2">
+    <div class="bg-white w-full max-w-md rounded-2xl max-h-[94vh] overflow-y-auto p-4 space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+        <h3 class="text-base font-extrabold text-slate-900">✍️ 건설기계 작업확인서 (쌍방 서명)</h3>
+        <button onclick="goBackStep()" class="px-2.5 py-1 rounded-full bg-slate-100 font-extrabold text-xs">← 뒤로</button>
+      </div>
+
+      <div id="print-area" class="border-2 border-slate-900 rounded-xl p-3.5 bg-white space-y-2 text-xs">
+        <div class="text-center border-b-2 border-slate-900 pb-2">
+          <div class="text-[10px] font-bold text-blue-800">(사)건설기계사업자협의회 공식 양식</div>
+          <h4 class="text-lg font-black tracking-widest text-slate-900">건 설 기 계 작 업 확 인 서</h4>
+        </div>
+
+        <table class="w-full border-collapse border border-slate-400 text-xs">
+          <tr>
+            <th class="border border-slate-400 bg-slate-100 py-1.5 px-2 w-24">일자</th>
+            <td id="cert-date" class="border border-slate-400 py-1.5 px-2 font-bold"></td>
+          </tr>
+          <tr>
+            <th class="border border-slate-400 bg-slate-100 py-1.5 px-2">업체명 / 대리인</th>
+            <td id="cert-company" class="border border-slate-400 py-1.5 px-2 font-extrabold"></td>
+          </tr>
+          <tr>
+            <th class="border border-slate-400 bg-slate-100 py-1.5 px-2">현장명</th>
+            <td id="cert-site" class="border border-slate-400 py-1.5 px-2 font-bold"></td>
+          </tr>
+          <tr>
+            <th class="border border-slate-400 bg-slate-100 py-1.5 px-2">작업시간</th>
+            <td id="cert-time" class="border border-slate-400 py-1.5 px-2 font-bold"></td>
+          </tr>
+          <tr>
+            <th class="border border-slate-400 bg-slate-100 py-1.5 px-2">작업내용</th>
+            <td id="cert-detail" class="border border-slate-400 py-1.5 px-2"></td>
+          </tr>
+          <tr>
+            <th class="border border-slate-400 bg-slate-100 py-1.5 px-2">기종/차량번호</th>
+            <td id="cert-equip-no" class="border border-slate-400 py-1.5 px-2 font-extrabold text-slate-900"></td>
+          </tr>
+          <tr>
+            <th class="border border-slate-400 bg-slate-100 py-1.5 px-2">공급자 (연락처)</th>
+            <td id="cert-supplier" class="border border-slate-400 py-1.5 px-2 font-bold"></td>
+          </tr>
+          <tr>
+            <th class="border border-slate-400 bg-slate-100 py-1.5 px-2">단가</th>
+            <td id="cert-amount" class="border border-slate-400 py-1.5 px-2 font-extrabold text-blue-800"></td>
+          </tr>
+        </table>
+
+        <p class="text-[11px] text-center font-bold text-slate-700 py-1">
+          위와 같이 건설기계 작업을 완료하였음을 쌍방 확인합니다.
+        </p>
+
+        <div id="cert-sign-status-bar" class="flex items-center justify-center gap-2 py-1 text-[11px] font-extrabold">
+          <span id="status-sup-sig" class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">공급자 서명: 확인중</span>
+          <span id="status-cli-sig" class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">공급받는자 서명: 확인중</span>
+        </div>
+
+        <div id="cert-final-saved-badge" class="hidden text-center py-1 px-2.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 text-[11px] font-extrabold">
+          ✓ 양쪽 서명 최종 저장 완료
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div class="border border-slate-400 rounded-lg p-2 bg-slate-50">
+            <div class="flex items-start justify-between mb-1.5 gap-1">
+              <span class="text-[10.5px] font-extrabold text-slate-800 leading-snug break-words">공급자 (<span id="cert-sup-sign-name">공급자</span>)</span>
+              <button type="button" onclick="clearPad('sup')" class="no-capture text-[10px] text-rose-600 font-bold shrink-0 leading-snug">지우기</button>
+            </div>
+            <div onclick="openZoomSign('sup')" class="relative cursor-pointer group">
+              <canvas id="sig-sup" width="240" height="120" class="sig-pad w-full h-20 bg-white border border-slate-300 rounded"></canvas>
+              <span class="no-capture absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-slate-800/80 text-white text-[9px] font-bold">🔍 크게 서명</span>
+            </div>
+            <div class="no-capture flex gap-1 mt-1">
+              <button type="button" onclick="saveMySignature()" class="flex-1 py-1 rounded bg-slate-200 text-[10px] font-bold">내서명 저장</button>
+              <button type="button" onclick="loadMySignature()" class="flex-1 py-1 rounded bg-blue-100 text-blue-800 text-[10px] font-bold">불러오기</button>
+            </div>
+          </div>
+
+          <div class="border border-slate-400 rounded-lg p-2 bg-slate-50">
+            <div class="flex items-start justify-between mb-1.5 gap-1">
+              <span class="text-[10.5px] font-extrabold text-slate-800 leading-snug break-words">공급받는자 (<span id="cert-cli-sign-name">현장담당</span>)</span>
+              <button type="button" onclick="clearPad('cli')" class="no-capture text-[10px] text-rose-600 font-bold shrink-0 leading-snug">지우기</button>
+            </div>
+            <div onclick="openZoomSign('cli')" class="relative cursor-pointer">
+              <canvas id="sig-cli" width="240" height="120" class="sig-pad w-full h-20 bg-white border border-slate-300 rounded"></canvas>
+              <span class="no-capture absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 text-[9px] font-extrabold">🔍 터치해 크게 서명</span>
+            </div>
+            <div class="no-capture text-[10px] text-center text-blue-700 font-bold mt-1.5">칸을 누르면 전체화면으로 커집니다</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <input id="cert-client-phone" type="tel" placeholder="현장대리인 휴대폰번호 (예: 01012345678)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold" />
+
+        <button type="button" onclick="saveCertSignatures()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white text-sm font-extrabold shadow-md">
+          ✅ 양쪽 서명 최종 저장
+        </button>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <button onclick="saveCertAsImage()" class="py-3 rounded-xl bg-blue-700 text-white text-xs font-extrabold">
+            🖼️ 이미지 저장
+          </button>
+          <button onclick="window.print()" class="py-3 rounded-xl bg-slate-700 text-white text-xs font-extrabold">
+            📄 PDF/인쇄
+          </button>
+          <button onclick="sendCertSms()" class="py-3 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold">
+            💬 문자(SMS)전송
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="zoom-sign-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/95 flex flex-col justify-between p-4">
+    <div class="flex items-center justify-between text-white pt-1">
+      <div>
+        <span class="text-xs font-bold text-amber-400">전체화면 대형 서명 패드</span>
+        <h3 id="zoom-sign-title" class="text-lg font-extrabold">공급받는자 (현장담당) 서명</h3>
+      </div>
+      <button type="button" onclick="clearZoomPad()" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold">
+        🗑️ 다시 쓰기
+      </button>
+    </div>
+
+    <div class="my-3 flex-1 flex flex-col justify-center">
+      <div class="bg-slate-900 rounded-2xl p-2 border-4 border-amber-400 shadow-2xl">
+        <canvas id="zoom-sig-canvas" width="640" height="360" class="sig-pad-dark w-full h-72 rounded-xl"></canvas>
+      </div>
+      <p class="text-center text-xs text-slate-200 mt-2 font-bold">손가락으로 큼직하게 서명해 주세요 (선명한 흰색 글씨로 표시됩니다)</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2.5 pb-2">
+      <button type="button" onclick="goBackStep()" class="py-4 rounded-2xl bg-slate-700 text-white font-extrabold text-base">
+        취소 (뒤로)
+      </button>
+      <button type="button" onclick="confirmZoomSign()" class="py-4 rounded-2xl bg-amber-500 text-slate-950 font-extrabold text-base shadow-lg">
+        ✓ 서명 완료 (확인)
+      </button>
+    </div>
+  </div>
+
+  <div id="member-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3">
+    <div class="bg-white w-full max-w-md rounded-2xl p-4 space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 id="mm-title" class="text-base font-extrabold text-slate-900">+ 신규 회원 등록 (소속 지회)</h3>
+        <button onclick="goBackStep()" class="px-2.5 py-1 rounded-full bg-slate-100 font-bold text-xs">← 뒤로</button>
+      </div>
+      <input type="hidden" id="mm-edit-id" />
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">광역시·도회</label>
+          <input id="mm-sido" type="text" readonly class="w-full px-3 py-2.5 rounded-xl border bg-slate-100 text-xs font-extrabold text-slate-700" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">소속 시·군 지회</label>
+          <input id="mm-branch" type="text" readonly class="w-full px-3 py-2.5 rounded-xl border bg-slate-100 text-xs font-extrabold text-slate-700" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">성명 *</label>
+          <input id="mm-name" type="text" placeholder="홍길동" class="w-full px-3 py-2.5 rounded-xl border text-sm font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">휴대폰번호 (로그인ID) *</label>
+          <input id="mm-phone" type="tel" placeholder="010-1234-5678" class="w-full px-3 py-2.5 rounded-xl border text-sm font-bold" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">소속 분과</label>
+          <select id="mm-division" class="w-full px-3 py-2.5 rounded-xl border text-xs font-extrabold bg-white">
+            <option value="03분과">03분과</option>
+            <option value="06분과">06분과</option>
+            <option value="15톤분과">15톤분과</option>
+            <option value="25톤분과">25톤분과</option>
+            <option value="대형분과">대형분과</option>
+            <option value="기타(펌프카,지게차등)">기타(펌프카,지게차등)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">기종/차량번호 또는 직책</label>
+          <input id="mm-equip" type="text" placeholder="예: 03LC/002나6289" class="w-full px-3 py-2.5 rounded-xl border text-xs font-bold" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">활동 지역 (읍·면)</label>
+          <input id="mm-addr" type="text" placeholder="예: 안계면 / 의성읍" class="w-full px-3 py-2.5 rounded-xl border text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">무작위 4자리 비밀번호</label>
+          <input id="mm-pw" type="text" maxlength="4" class="w-full px-3 py-2.5 rounded-xl border bg-amber-50 text-sm font-extrabold text-amber-900" />
+        </div>
+      </div>
+      <label class="flex items-center gap-2 p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-xs font-bold text-blue-900">
+        <input id="mm-is-admin" type="checkbox" class="w-4 h-4" />
+        <span>이 회원을 소속 지회 관리자(지회당 최대 3명)로 지정</span>
+      </label>
+      <button onclick="saveMemberForm()" class="w-full py-3.5 rounded-xl bg-blue-700 text-white font-extrabold text-sm">
+        저장 및 계정 발급 완료
+      </button>
+    </div>
+  </div>
+
+  <div id="bulk-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3">
+    <div class="bg-white w-full max-w-md rounded-2xl p-4 space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="text-base font-extrabold text-slate-900">📥 소속 지회 회원 일괄등록</h3>
+        <button onclick="goBackStep()" class="px-2.5 py-1 rounded-full bg-slate-100 font-bold text-xs">← 뒤로</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        엑셀에서 <b>성명, 휴대폰번호, 기종(분과), 주소</b> 열을 복사해 붙여넣거나 CSV 파일을 올리면 회원별 <b>무작위 4자리 비밀번호</b>가 자동 발급됩니다.
+      </p>
+      <div class="flex gap-2">
+        <label class="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 text-white text-xs font-extrabold text-center cursor-pointer">
+          📂 CSV 파일 선택
+          <input type="file" accept=".csv,.txt" onchange="handleCsvUpload(event)" class="hidden" />
+        </label>
+        <button onclick="downloadIssuedAccountsCsv()" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">
+          📊 발급 계정명단 CSV받기
+        </button>
+      </div>
+      <textarea id="bulk-textarea" rows="6" placeholder="예시 (탭 또는 쉼표 구분):&#10;홍길동, 010-1234-5678, 06분과(서부), 안계면&#10;김철수, 010-9876-5432, 15톤동부, 의성읍" class="w-full p-3 rounded-xl border text-xs font-mono"></textarea>
+      <button onclick="processBulkText()" class="w-full py-3.5 rounded-xl bg-blue-700 text-white font-extrabold text-sm">
+        일괄 등록 및 무작위 비밀번호 생성
+      </button>
+    </div>
+  </div>
+
+  <div id="mybiz-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3">
+    <div class="bg-white w-full max-w-md rounded-2xl p-4 space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-2">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">🏢 내 사업자 기본정보 수정</h3>
+          <p class="text-[11px] text-slate-500">거래명세서 공급자·입금계좌 및 작업일지 기종/차량번호에 반영됩니다.</p>
+        </div>
+        <button onclick="goBackStep()" class="px-2.5 py-1 rounded-full bg-slate-100 font-bold text-xs">← 뒤로</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">사업자 등록번호</label>
+          <input id="biz-regno" type="text" placeholder="308-27-0018" class="w-full px-3 py-2 rounded-xl border text-xs font-extrabold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">상호 (법인명)</label>
+          <input id="biz-company" type="text" placeholder="강산종합건기" class="w-full px-3 py-2 rounded-xl border text-xs font-extrabold" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">대표자 성명 (직인 자동생성)</label>
+          <input id="biz-owner" type="text" placeholder="박민욱" class="w-full px-3 py-2 rounded-xl border text-xs font-extrabold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">전화번호</label>
+          <input id="biz-phone" type="tel" placeholder="010-5713-8005" class="w-full px-3 py-2 rounded-xl border text-xs font-extrabold" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">사업장 주소</label>
+        <input id="biz-addr" type="text" placeholder="경북 상주시 식산로 96" class="w-full px-3 py-2 rounded-xl border text-xs font-bold" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">업태</label>
+          <input id="biz-type" type="text" placeholder="건설업" class="w-full px-3 py-2 rounded-xl border text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">종목</label>
+          <input id="biz-item" type="text" placeholder="건설기계임대업" class="w-full px-3 py-2 rounded-xl border text-xs font-bold" />
+        </div>
+      </div>
+
+      <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+        <label class="block text-xs font-extrabold text-amber-950 mb-1">🚜 작업일지용 기본 기종/차량번호</label>
+        <input id="biz-equip" type="text" placeholder="예: 03LC/002나6289" class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs font-extrabold" />
+      </div>
+
+      <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200">
+        <label class="block text-xs font-extrabold text-blue-950 mb-1">💳 거래명세서 입금 계좌번호</label>
+        <input id="biz-bank" type="text" placeholder="예: 농협 352-0000-0000-00 (예금주: 박민욱)" class="w-full px-3 py-2 rounded-lg border border-blue-300 bg-white text-xs font-extrabold" />
+      </div>
+
+      <button onclick="saveMyBiz()" class="w-full py-3.5 rounded-xl bg-slate-900 text-white font-extrabold text-sm">
+        사업자 · 기종 · 계좌정보 저장하기
+      </button>
+    </div>
+  </div>
+
+  <div id="market-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3">
+    <div class="bg-white w-full max-w-md rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="text-base font-extrabold text-slate-900">🚜 중고 장비·어태치먼트 등록</h3>
+        <button onclick="goBackStep()" class="px-2.5 py-1 rounded-full bg-slate-100 font-bold text-xs">← 뒤로</button>
+      </div>
+      <input id="mk-title" type="text" placeholder="매물명 (예: 볼보 03LC 회전링크 / 채버켓)" class="w-full px-3 py-2.5 rounded-xl border text-sm font-bold" />
+      <input id="mk-price" type="text" placeholder="희망가격 (예: 350만원 / 협의)" class="w-full px-3 py-2.5 rounded-xl border text-sm font-bold" />
+      <input id="mk-region" type="text" placeholder="거래지역 (예: 경북 의성군 안계면)" class="w-full px-3 py-2.5 rounded-xl border text-sm font-bold" />
+      <textarea id="mk-desc" rows="3" placeholder="장비 상태, 연식, 상세 설명을 적어주세요." class="w-full px-3 py-2.5 rounded-xl border text-xs"></textarea>
+      <button onclick="saveMarketItem()" class="w-full py-3.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-sm">매물 올리기</button>
+    </div>
+  </div>
+
+  <div id="notice-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3">
+    <div class="bg-white w-full max-w-md rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="text-base font-extrabold text-slate-900">📢 지회 공지사항 등록</h3>
+        <button onclick="goBackStep()" class="px-2.5 py-1 rounded-full bg-slate-100 font-bold text-xs">← 뒤로</button>
+      </div>
+      <input id="nt-title" type="text" placeholder="공지 제목" class="w-full px-3 py-2.5 rounded-xl border text-sm font-bold" />
+      <textarea id="nt-body" rows="4" placeholder="공지 내용을 입력하세요." class="w-full px-3 py-2.5 rounded-xl border text-xs"></textarea>
+      <button onclick="saveNoticeItem()" class="w-full py-3.5 rounded-xl bg-blue-700 text-white font-extrabold text-sm">공지 게시하기</button>
+    </div>
+  </div>
+
+  <div id="app-toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[80] max-w-xs w-[90%] bg-slate-900/95 text-white border border-amber-400/50 px-4 py-3 rounded-2xl shadow-2xl text-xs font-extrabold text-center leading-relaxed"></div>
+
+  <div id="app-confirm-modal" class="hidden fixed inset-0 z-[85] bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-2xl p-4 space-y-3 shadow-2xl">
+      <p id="app-confirm-text" class="text-sm font-extrabold text-slate-900 text-center leading-relaxed"></p>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="app-confirm-cancel" class="py-2.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-extrabold">취소</button>
+        <button id="app-confirm-ok" class="py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold">확인</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const KEYS = {
+    USER: 'exc_pro_current_user_v8',
+    LOGS: 'exc_pro_worklogs_v8',
+    MEMBERS: 'exc_pro_members_v_uiseong_branch_scoped',
+    BIZ: 'exc_pro_mybiz_v8',
+    SIG: 'exc_pro_mysig_v8',
+    MARKET: 'exc_pro_market_v8',
+    NOTICE: 'exc_pro_notice_v8'
+  };
+
+  function setupAppIconManifest() {
+    try {
+      const svgEl = document.getElementById('official-emblem-svg');
+      if (!svgEl) return;
+      const svgText = new XMLSerializer().serializeToString(svgEl);
+      const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText);
+
+      const fav = document.getElementById('dynamic-favicon');
+      const appleIcon = document.getElementById('dynamic-apple-icon');
+      const manifestLink = document.getElementById('dynamic-manifest');
+      if (fav) fav.href = dataUrl;
+      if (appleIcon) appleIcon.href = dataUrl;
+
+      if (manifestLink && typeof Blob !== 'undefined' && typeof URL !== 'undefined') {
+        const manifestObj = {
+          name: '(사)건사협-건설기계사업자협의회 작업일지',
+          short_name: '(사)건사협 작업일지',
+          start_url: './',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#0f172a',
+          theme_color: '#0f172a',
+          icons: [
+            { src: dataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
+            { src: dataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        manifestLink.href = URL.createObjectURL(blob);
+      }
+    } catch (e) {}
+  }
+
+  function safeGet(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v !== null ? v : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function safeSet(key, val) {
+    try {
+      localStorage.setItem(key, val);
+    } catch (e) {}
+  }
+
+  function safeRemove(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch (e) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('app-toast');
+    if (!el) return;
+    el.innerHTML = String(msg).replace(/\n/g, '<br/>');
+    el.classList.remove('hidden');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+  }
+
+  function showConfirmBox(msg, onOk) {
+    const modal = document.getElementById('app-confirm-modal');
+    document.getElementById('app-confirm-text').innerHTML = String(msg).replace(/\n/g, '<br/>');
+    modal.classList.remove('hidden');
+    document.getElementById('app-confirm-cancel').onclick = () => modal.classList.add('hidden');
+    document.getElementById('app-confirm-ok').onclick = () => {
+      modal.classList.add('hidden');
+      onOk();
+    };
+  }
+
+  const SIDO_LIST = ['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
+  const BRANCH_MAP = {
+    '서울': ['서울본부지회'],
+    '부산': ['부산지회'],
+    '대구': ['대구지회','군위군지회'],
+    '인천': ['인천지회'],
+    '광주': ['광주지회'],
+    '대전': ['대전지회'],
+    '울산': ['울산지회'],
+    '세종': ['세종지회'],
+    '경기': ['수원지회','화성지회','평택지회','용인지회'],
+    '강원': ['춘천지회','원주지회','강릉지회'],
+    '충북': ['청주지회','충주지회'],
+    '충남': ['천안지회','아산지회'],
+    '전북': ['전주지회','익산지회'],
+    '전남': ['순천지회','목포지회'],
+    '경북': ['의성군지회','포항지회','경주지회','구미지회','안동지회','김천지회','영천지회','상주지회'],
+    '경남': ['창원지회','김해지회','진주지회'],
+    '제주': ['제주지회']
+  };
+  const DIVISIONS = ['전체','03분과','06분과','15톤분과','25톤분과','대형분과','기타(펌프카,지게차등)'];
+
+  const RAW_UISEONG_MEMBERS = [
+    {no:"41",name:"김시대",addr:"봉양면",phone:"010-9595-2803",equip:"25톤동부",div:"25톤분과",pw:"3610"},
+    {no:"198",name:"조덕준",addr:"안계면",phone:"010-3810-3162",equip:"15톤서부",div:"15톤분과",pw:"5690"},
+    {no:"17",name:"김남진",addr:"봉양면",phone:"010-3548-9122",equip:"06분과(동부)",div:"06분과",pw:"6118"},
+    {no:"24",name:"김동하",addr:"다인면",phone:"010-6410-0576",equip:"서부02분과",div:"03분과",pw:"9095"},
+    {no:"85",name:"김상직",addr:"안계면",phone:"010-4440-7404",equip:"서부02분과 15톤서부",div:"03분과",pw:"4980"},
+    {no:"37",name:"김선종",addr:"안계면",phone:"010-2024-8366",equip:"서부02분과",div:"03분과",pw:"8418"},
+    {no:"218",name:"박민욱",addr:"안계면",phone:"010-5713-8005",equip:"03LC/002나6289",div:"03분과",pw:"8412",isAdmin:true,roleTitle:"의성군지회 사무장"},
+    {no:"75",name:"김현길",addr:"단밀면",phone:"010-9384-5900",equip:"06분과(서부)",div:"06분과",pw:"7872"},
+    {no:"81",name:"김호기",addr:"안계면",phone:"010-7770-0981",equip:"06분과(서부)",div:"06분과",pw:"7294"},
+    {no:"160",name:"김준년",addr:"의성군",phone:"010-2882-6615",equip:"06분과(서부) · 지회관리자",div:"06분과",pw:"7122",isAdmin:true,roleTitle:"지회 관리자"},
+    {no:"54",name:"김재호",addr:"안계면",phone:"010-3546-3655",equip:"06분과(서부)",div:"06분과",pw:"8953"},
+    {no:"113",name:"김분태",addr:"다인면",phone:"010-6529-6368",equip:"15톤서부",div:"15톤분과",pw:"8112"},
+    {no:"68",name:"김주일",addr:"다인면",phone:"010-3821-5830",equip:"대형서부",div:"대형분과",pw:"6108"},
+    {no:"39",name:"김성한",addr:"의성읍",phone:"010-4201-5353",equip:"동부02분과",div:"03분과",pw:"7736"},
+    {no:"36",name:"정해길",addr:"의성읍",phone:"010-3459-0305",equip:"동부02분과",div:"03분과",pw:"9063"},
+    {no:"222",name:"이승현",addr:"의성읍",phone:"010-9717-0292",equip:"미니017",div:"03분과",pw:"2065"},
+    {no:"202",name:"이재헌",addr:"안계면",phone:"010-5523-3688",equip:"서부02분과",div:"03분과",pw:"5033"},
+    {no:"91",name:"류상우",addr:"단밀면",phone:"010-3533-0412",equip:"서부02분과",div:"03분과",pw:"5729"},
+    {no:"170",name:"이시영",addr:"안계면",phone:"010-5874-2003",equip:"06분과(서부)",div:"06분과",pw:"8526"},
+    {no:"210",name:"최희태",addr:"안계면",phone:"010-3812-1372",equip:"06분과(서부)",div:"06분과",pw:"3630"},
+    {no:"168",name:"이순식",addr:"다인면",phone:"010-3565-6415",equip:"15톤서부",div:"15톤분과",pw:"4956"},
+    {no:"219",name:"전재만",addr:"안계면",phone:"010-2506-3421",equip:"15톤서부",div:"15톤분과",pw:"4572"},
+    {no:"142",name:"김봉환",addr:"안계면",phone:"010-3546-0868",equip:"15톤서부",div:"15톤분과",pw:"8118"},
+    {no:"67",name:"이호",addr:"대구",phone:"010-4515-2824",equip:"대형서부",div:"대형분과",pw:"1012"},
+    {no:"3",name:"강정팔",addr:"의성읍",phone:"010-5392-9928",equip:"15톤동부",div:"15톤분과",pw:"2646"},
+    {no:"1",name:"김주현",addr:"안계면",phone:"010-3828-6541",equip:"도저(서부) 서부02분과",div:"03분과",pw:"8677"},
+    {no:"159",name:"윤인태",addr:"안계면",phone:"010-4531-3170",equip:"서부02분과",div:"03분과",pw:"8848"},
+    {no:"158",name:"윤성오",addr:"다인면",phone:"010-3527-9155",equip:"06분과(서부)",div:"06분과",pw:"1466"},
+    {no:"5",name:"장용선",addr:"의성군",phone:"010-2415-4666",equip:"펌프카서부",div:"기타(펌프카,지게차등)",pw:"8918"},
+    {no:"30",name:"김명환",addr:"의성읍",phone:"010-5015-3621",equip:"동부02분과",div:"03분과",pw:"8179"},
+    {no:"117",name:"배규태",addr:"봉양면",phone:"010-3536-7692",equip:"동부02분과",div:"03분과",pw:"5242"},
+    {no:"35",name:"김석수",addr:"의성읍",phone:"010-3538-5132",equip:"06분과(동부)",div:"06분과",pw:"7742"},
+    {no:"60",name:"김종로",addr:"봉양면",phone:"010-3825-0807",equip:"06분과(동부)",div:"06분과",pw:"5366"},
+    {no:"104",name:"박성규",addr:"의성읍",phone:"010-3815-1693",equip:"06분과(동부)",div:"06분과",pw:"7101"},
+    {no:"62",name:"이규호",addr:"의성군",phone:"010-9984-5575",equip:"06분과(동부)",div:"06분과",pw:"9930"},
+    {no:"22",name:"김동률",addr:"구미",phone:"010-4520-5179",equip:"서부02분과",div:"03분과",pw:"3341"},
+    {no:"153",name:"김민구",addr:"안계면",phone:"010-3336-3137",equip:"서부02분과",div:"03분과",pw:"3048"},
+    {no:"89",name:"노재덕",addr:"다인면",phone:"010-3548-4807",equip:"서부02분과",div:"03분과",pw:"8078"},
+    {no:"98",name:"박경우",addr:"안계면",phone:"010-8595-1061",equip:"서부02분과",div:"03분과",pw:"1861"},
+    {no:"110",name:"박인수",addr:"비안면",phone:"010-3812-5807",equip:"서부02분과",div:"03분과",pw:"6947"},
+    {no:"133",name:"손광익",addr:"안계면",phone:"010-3816-6752",equip:"서부02분과",div:"03분과",pw:"2842"},
+    {no:"217",name:"최봉규",addr:"안계면",phone:"010-3322-9990",equip:"서부02분과",div:"03분과",pw:"1171"},
+    {no:"213",name:"황보근",addr:"안계면",phone:"010-3815-1063",equip:"서부02분과",div:"03분과",pw:"4658"},
+    {no:"50",name:"김원환",addr:"안계면",phone:"010-3547-3500",equip:"서부02분과",div:"03분과",pw:"2814"},
+    {no:"97",name:"박경래",addr:"안계면",phone:"010-3547-1020",equip:"06분과(서부)",div:"06분과",pw:"8262"},
+    {no:"58",name:"김정철",addr:"안계면",phone:"010-8586-1464",equip:"15톤서부 06분과(서부)",div:"06분과",pw:"9738"},
+    {no:"33",name:"이재규",addr:"대구",phone:"010-2538-7894",equip:"대형서부",div:"대형분과",pw:"8033"},
+    {no:"199",name:"조병호",addr:"대구",phone:"010-4516-3977",equip:"대형서부",div:"대형분과",pw:"3020"},
+    {no:"152",name:"오일화",addr:"금성면",phone:"010-3810-0543",equip:"06분과(동부)",div:"06분과",pw:"5670"},
+    {no:"80",name:"김형태",addr:"의성읍",phone:"010-9373-2988",equip:"15톤동부",div:"15톤분과",pw:"1220"},
+    {no:"12",name:"권오태",addr:"안계면",phone:"010-8888-6367",equip:"06분과(서부)",div:"06분과",pw:"4720"},
+    {no:"23",name:"이상명",addr:"다인면",phone:"010-4815-6188",equip:"15톤서부",div:"15톤분과",pw:"2826"},
+    {no:"10",name:"권영학",addr:"의성읍",phone:"010-3199-9277",equip:"동부02분과",div:"03분과",pw:"4534"},
+    {no:"16",name:"김길수",addr:"의성읍",phone:"010-3548-0615",equip:"동부02분과",div:"03분과",pw:"5515"},
+    {no:"86",name:"김효창",addr:"금성면",phone:"010-2846-8946",equip:"동부02분과",div:"03분과",pw:"9828"},
+    {no:"106",name:"박용문",addr:"의성읍",phone:"010-2803-3951",equip:"동부02분과",div:"03분과",pw:"3186"},
+    {no:"126",name:"서영교",addr:"의성읍",phone:"010-2509-9891",equip:"동부02분과",div:"03분과",pw:"9791"},
+    {no:"141",name:"신기원",addr:"의성읍",phone:"010-3545-5679",equip:"동부02분과",div:"03분과",pw:"9325"},
+    {no:"148",name:"여태암",addr:"의성읍",phone:"010-3512-8879",equip:"동부02분과",div:"03분과",pw:"1582"},
+    {no:"150",name:"오명규",addr:"안평면",phone:"010-8857-9926",equip:"동부02분과",div:"03분과",pw:"1277"},
+    {no:"156",name:"윤명철",addr:"금성면",phone:"010-3813-9091",equip:"동부02분과",div:"03분과",pw:"9654"},
+    {no:"6",name:"이태호",addr:"단촌면",phone:"010-4515-1010",equip:"06분과(동부)",div:"06분과",pw:"8066"},
+    {no:"59",name:"김정환",addr:"의성읍",phone:"010-8865-5226",equip:"06분과(동부)",div:"06분과",pw:"3424"},
+    {no:"25",name:"김동현",addr:"대구",phone:"010-9960-4568",equip:"대형동부",div:"대형분과",pw:"2465"},
+    {no:"65",name:"김종철",addr:"의성읍",phone:"010-3547-7844",equip:"15톤동부",div:"15톤분과",pw:"6141"},
+    {no:"28",name:"김명규",addr:"안계면",phone:"010-3523-7666",equip:"서부02분과",div:"03분과",pw:"6914"},
+    {no:"48",name:"김우동",addr:"비안면",phone:"010-5483-9653",equip:"서부02분과",div:"03분과",pw:"6091"},
+    {no:"124",name:"변영길",addr:"안계면",phone:"010-3817-3397",equip:"서부02분과",div:"03분과",pw:"3899"},
+    {no:"69",name:"김준호",addr:"단북면",phone:"010-3809-2915",equip:"06분과(서부)",div:"06분과",pw:"9260"},
+    {no:"96",name:"박갑태",addr:"안계면",phone:"010-3547-0545",equip:"06분과(서부)",div:"06분과",pw:"3498"},
+    {no:"137",name:"송무경",addr:"단북면",phone:"010-3544-2540",equip:"06분과(서부)",div:"06분과",pw:"5826"},
+    {no:"52",name:"김진규",addr:"다인면",phone:"010-7714-2080",equip:"06분과(서부)",div:"06분과",pw:"5134"},
+    {no:"147",name:"엄재영",addr:"안계면",phone:"010-9961-0060",equip:"15톤서부",div:"15톤분과",pw:"6758"},
+    {no:"196",name:"정휘정",addr:"다인면",phone:"010-3522-4209",equip:"15톤서부",div:"15톤분과",pw:"4029"},
+    {no:"169",name:"김상섭",addr:"안계면",phone:"010-9445-6056",equip:"15톤서부",div:"15톤분과",pw:"8820"},
+    {no:"162",name:"반병한",addr:"다인면",phone:"010-3804-8603",equip:"15톤서부",div:"15톤분과",pw:"1794"},
+    {no:"155",name:"류태영",addr:"봉양면",phone:"010-3525-8682",equip:"15톤동부",div:"15톤분과",pw:"5414"},
+    {no:"99",name:"박경호",addr:"안계면",phone:"010-3547-2842",equip:"서부02분과",div:"03분과",pw:"1684"},
+    {no:"2",name:"강치훈",addr:"의성군",phone:"010-9357-0613",equip:"서부02분과",div:"03분과",pw:"5345"},
+    {no:"207",name:"최재호",addr:"안계면",phone:"010-3503-3483",equip:"서부02분과",div:"03분과",pw:"9607"},
+    {no:"34",name:"김상필",addr:"단북면",phone:"010-3511-2839",equip:"06분과(서부)",div:"06분과",pw:"1793"},
+    {no:"165",name:"이상년",addr:"의성읍",phone:"010-4512-7263",equip:"동부02분과",div:"03분과",pw:"4227"},
+    {no:"79",name:"김현태",addr:"다인면",phone:"010-4300-0482",equip:"06분과(서부) 08분과(서부)",div:"06분과",pw:"1549"},
+    {no:"139",name:"송영희",addr:"다인면",phone:"010-5357-6360",equip:"서부02분과",div:"03분과",pw:"1097"},
+    {no:"182",name:"임민식",addr:"봉양면",phone:"010-3527-5010",equip:"25톤동부",div:"25톤분과",pw:"6862"},
+    {no:"73",name:"이재성",addr:"봉양면",phone:"010-3542-6687",equip:"대형동부",div:"대형분과",pw:"4878"},
+    {no:"7",name:"권순환",addr:"의성읍",phone:"010-8576-1881",equip:"06분과(동부)",div:"06분과",pw:"1002"},
+    {no:"40",name:"김성희",addr:"의성읍",phone:"010-3524-8464",equip:"동부02분과",div:"03분과",pw:"4899"},
+    {no:"18",name:"김대곤",addr:"사곡면",phone:"010-3549-5498",equip:"06분과(동부)",div:"06분과",pw:"1310"},
+    {no:"실장",name:"최혜령 실장",addr:"의성군지회 사무국",phone:"010-0000-0000",equip:"의성군지회 사무국(실장)",div:"기타(펌프카,지게차등)",pw:"9524",isAdmin:true,roleTitle:"지회 실장"}
+  ];
+
+  let currentUser = null;
+  let currentTab = 'calendar';
+  let navHistory = ['calendar'];
+  let viewYear = 2026;
+  let viewMonth = 11;
+  let selectedSido = '경북';
+  let selectedBranch = '의성군지회';
+  let selectedDivision = '전체';
+  let activeCertLogId = null;
+  let activeZoomTarget = 'cli';
+
+  function todayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function generateRandom4DigitPw() {
+    return String(Math.floor(1000 + Math.random() * 9000));
+  }
+
+  function getMembers() {
+    try {
+      const parsed = JSON.parse(safeGet(KEYS.MEMBERS, '[]') || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function setMembers(list) {
+    safeSet(KEYS.MEMBERS, JSON.stringify(Array.isArray(list) ? list : []));
+  }
+
+  function canManageBranch(branchName) {
+    if (!currentUser) return false;
+    if (currentUser.isAdmin) {
+      return !currentUser.branch || currentUser.branch === branchName || currentUser.branch === '전체';
+    }
+    return false;
+  }
+
+  function normalizeWorkLog(item, idx) {
+    const raw = item && typeof item === 'object' ? item : {};
+    const slot = raw.slot || 'full';
+    const days = Number(raw.days) || (slot === 'full' ? 1 : 0.5);
+    const unitPrice = Number(raw.unitPrice) || 700000;
+    const vatMode = raw.vatMode || 'excl';
+    const base = Math.round(unitPrice * days);
+
+    let supply = Number(raw.supply);
+    let vat = Number(raw.vat);
+    let total = Number(raw.total);
+
+    if (!Number.isFinite(supply) || !Number.isFinite(vat) || !Number.isFinite(total)) {
+      if (vatMode === 'excl') {
+        supply = base;
+        vat = Math.round(supply * 0.1);
+        total = supply + vat;
+      } else if (vatMode === 'incl') {
+        total = base;
+        supply = Math.round(total / 1.1);
+        vat = total - supply;
+      } else {
+        supply = base;
+        vat = 0;
+        total = base;
+      }
+    }
+
+    const timeMap = {
+      full: '08:00~17:00 (1일)',
+      am: '08:00~12:00 (오전 4h)',
+      pm: '13:00~17:00 (오후 4h)'
+    };
+
+    return {
+      id: raw.id || `w_norm_${idx || 0}_${Date.now()}`,
+      date: raw.date || todayStr(),
+      company: raw.company || '거래처 미기재',
+      clientManager: raw.clientManager || '',
+      clientPhone: raw.clientPhone || '',
+      site: raw.site || '현장명 미기재',
+      detail: raw.detail || '굴삭기 작업',
+      equipNo: raw.equipNo || '03LC/002나6289',
+      ownerName: raw.ownerName || '박민욱',
+      ownerPhone: raw.ownerPhone || '010-5713-8005',
+      slot,
+      days,
+      timeLabel: raw.timeLabel || timeMap[slot] || '08:00~17:00 (1일)',
+      unitPrice,
+      vatMode,
+      supply,
+      vat,
+      total,
+      signed: !!(raw.signed || (raw.supSig && raw.cliSig)),
+      supSig: raw.supSig || '',
+      cliSig: raw.cliSig || ''
+    };
+  }
+
+  function getLogs() {
+    try {
+      const parsed = JSON.parse(safeGet(KEYS.LOGS, '[]') || '[]');
+      if (!Array.isArray(parsed)) return [];
+      return parsed.map((item, idx) => normalizeWorkLog(item, idx));
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function setLogs(list) {
+    const arr = Array.isArray(list) ? list.map((item, idx) => normalizeWorkLog(item, idx)) : [];
+    safeSet(KEYS.LOGS, JSON.stringify(arr));
+  }
+
+  function getBizInfo() {
+    const fallback = {
+      regNo: '308-27-0018',
+      company: '강산종합건기',
+      owner: (currentUser && currentUser.name) || '박민욱',
+      phone: (currentUser && currentUser.phone) || '010-5713-8005',
+      address: '경북 상주시 식산로 96',
+      bizType: '건설업',
+      bizItem: '건설기계임대업',
+      equip: (currentUser && currentUser.equip) || '03LC/002나6289',
+      bankAccount: '농협 계좌번호 입력 (예금주: 박민욱)'
+    };
+    try {
+      const parsed = JSON.parse(safeGet(KEYS.BIZ, 'null') || 'null');
+      return parsed && typeof parsed === 'object' ? { ...fallback, ...parsed } : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function pushNavState(stateObj) {
+    try {
+      history.pushState(stateObj || {}, '');
+    } catch (e) {}
+  }
+
+  function goBackStep() {
+    const zoomModal = document.getElementById('zoom-sign-modal');
+    if (zoomModal && !zoomModal.classList.contains('hidden')) {
+      zoomModal.classList.add('hidden');
+      return;
+    }
+    const certModal = document.getElementById('cert-modal');
+    if (certModal && !certModal.classList.contains('hidden')) {
+      certModal.classList.add('hidden');
+      activeCertLogId = null;
+      return;
+    }
+    const subModals = ['member-modal', 'bulk-modal', 'mybiz-modal', 'market-modal', 'notice-modal'];
+    for (const id of subModals) {
+      const el = document.getElementById(id);
+      if (el && !el.classList.contains('hidden')) {
+        el.classList.add('hidden');
+        return;
+      }
+    }
+    const workModal = document.getElementById('work-modal');
+    if (workModal && !workModal.classList.contains('hidden')) {
+      workModal.classList.add('hidden');
+      return;
+    }
+    if (navHistory.length > 1) {
+      navHistory.pop();
+      const prevTab = navHistory[navHistory.length - 1] || 'calendar';
+      switchTab(prevTab, true);
+    } else if (currentTab !== 'calendar') {
+      switchTab('calendar', true);
+    } else {
+      showToast('첫 화면(작업달력)입니다.');
+    }
+  }
+
+  window.addEventListener('popstate', function () {
+    goBackStep();
+  });
+
+  function initData() {
+    if (!safeGet(KEYS.MEMBERS, null)) {
+      const seeded = RAW_UISEONG_MEMBERS.map((m, idx) => ({
+        id: 'useong_' + (m.no || idx),
+        memberNo: m.no || String(idx + 1),
+        sido: '경북',
+        branch: '의성군지회',
+        name: m.name,
+        phone: m.phone,
+        loginId: (m.phone || '').replace(/[^0-9]/g, ''),
+        password: m.pw || '1234',
+        division: m.div || '03분과',
+        equip: m.equip || '',
+        address: m.addr || '',
+        isAdmin: !!m.isAdmin,
+        roleTitle: m.roleTitle || ''
+      }));
+      setMembers(seeded);
+    }
+
+    if (!safeGet(KEYS.LOGS, null)) {
+      setLogs([
+        {
+          id: 'w_init_1',
+          date: '2026-12-02',
+          company: '경인건설',
+          clientManager: '김소장',
+          clientPhone: '010-1234-5678',
+          site: '은척 블럭시공 현장',
+          detail: '터파기 및 블럭 상차',
+          equipNo: '03LC/002나6289',
+          ownerName: '박민욱',
+          ownerPhone: '010-5713-8005',
+          slot: 'full',
+          days: 1,
+          timeLabel: '08:00~17:00 (1일)',
+          unitPrice: 700000,
+          vatMode: 'excl',
+          supply: 700000,
+          vat: 70000,
+          total: 770000,
+          signed: false,
+          supSig: '',
+          cliSig: ''
+        }
+      ]);
+    }
+
+    if (!safeGet(KEYS.MARKET, null)) {
+      safeSet(KEYS.MARKET, JSON.stringify([
+        {
+          id: 'mk_init_1',
+          title: '볼보 03LC 회전링크 및 채버켓 세트',
+          price: '320만원 (협의가능)',
+          region: '경북 의성군 안계면',
+          seller: '박민욱',
+          phone: '010-5713-8005',
+          desc: '실사용 양호하며 유압 누유 없습니다. 직거래 희망합니다.',
+          date: '2026-12-01'
+        }
+      ]));
+    }
+
+    if (!safeGet(KEYS.NOTICE, null)) {
+      safeSet(KEYS.NOTICE, JSON.stringify([
+        {
+          id: 'nt_init_1',
+          branch: '의성군지회',
+          title: '연말 작업일지 및 거래명세서 정산 안내',
+          body: '내 사업자 기본정보(사업자등록번호, 입금계좌, 기종/차량번호)를 미리 등록해 두시면 거래명세서와 작업확인서에 자동 반영됩니다.',
+          author: '박민욱 (의성군지회 사무장)',
+          date: '2026-12-01'
+        }
+      ]));
+    }
+  }
+
+  function enterApp(user) {
+    currentUser = user;
+    safeSet(KEYS.USER, JSON.stringify(user));
+    document.getElementById('login-screen').classList.add('hidden');
+    document.getElementById('main-app').classList.remove('hidden');
+    document.getElementById('header-user-badge').textContent = `${user.sido} ${user.branch} · ${user.name}`;
+    selectedSido = user.sido || '경북';
+    selectedBranch = user.branch || '의성군지회';
+    navHistory = ['calendar'];
+    switchTab('calendar', true);
+  }
+
+  function handleLogin() {
+    const rawId = (document.getElementById('login-id').value || '').replace(/[^0-9]/g, '');
+    const pw = (document.getElementById('login-pw').value || '').trim();
+    const members = getMembers();
+    const found = members.find(m => m.loginId === rawId && m.password === pw);
+    if (found) {
+      enterApp(found);
+      showToast(`${found.name}님 환영합니다.`);
+      return;
+    }
+    showToast('아이디(휴대폰번호) 또는 비밀번호를 확인해 주세요.\n바로 체험하려면 아래 체험 버튼을 눌러주세요.');
+  }
+
+  function quickDemoLogin(role) {
+    const members = getMembers();
+    if (role === 'branch_admin') {
+      const adminUser = members.find(m => m.isAdmin) || {
+        id: 'demo_admin',
+        sido: '경북',
+        branch: '의성군지회',
+        name: '박민욱',
+        phone: '010-5713-8005',
+        equip: '03LC/002나6289',
+        isAdmin: true,
+        roleTitle: '지회 관리자'
+      };
+      enterApp(adminUser);
+      showToast('관리자 모드 체험으로 접속했습니다.');
+    } else {
+      const normalUser = members.find(m => !m.isAdmin) || {
+        id: 'demo_member',
+        sido: '경북',
+        branch: '의성군지회',
+        name: '김시대',
+        phone: '010-9595-2803',
+        equip: '25톤동부',
+        isAdmin: false,
+        roleTitle: ''
+      };
+      enterApp(normalUser);
+      showToast('일반회원 체험으로 접속했습니다.');
+    }
+  }
+
+  function logout() {
+    currentUser = null;
+    safeRemove(KEYS.USER);
+    document.getElementById('main-app').classList.add('hidden');
+    document.getElementById('login-screen').classList.remove('hidden');
+  }
+
+  function switchTab(tabName, skipHistory) {
+    currentTab = tabName;
+    const tabs = ['calendar', 'statement', 'sales', 'members', 'market', 'notice'];
+    tabs.forEach(t => {
+      const sec = document.getElementById(`tab-${t}`);
+      const nav = document.getElementById(`nav-${t}`);
+      if (sec) sec.classList.toggle('hidden', t !== tabName);
+      if (nav) {
+        nav.className = t === tabName
+          ? 'flex flex-col items-center py-1 text-blue-700 font-extrabold'
+          : 'flex flex-col items-center py-1 text-slate-500 font-bold';
+      }
+    });
+
+    if (!skipHistory && navHistory[navHistory.length - 1] !== tabName) {
+      navHistory.push(tabName);
+      pushNavState({ tab: tabName });
+    }
+
+    if (tabName === 'calendar') renderCalendar();
+    else if (tabName === 'statement') initStatementTab();
+    else if (tabName === 'sales') initSalesTab();
+    else if (tabName === 'members') renderMembersView();
+    else if (tabName === 'market') renderMarket();
+    else if (tabName === 'notice') renderNotice();
+  }
+
+  function changeMonth(delta) {
+    viewMonth += delta;
+    if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
+    if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
+    renderCalendar();
+  }
+
+  function renderCalendar() {
+    const grid = document.getElementById('calendar-grid');
+    if (!grid) return;
+    const monthPrefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
+    document.getElementById('cal-month-title').textContent = `${viewYear}년 ${viewMonth + 1}월`;
+
+    const allLogs = getLogs();
+    const monthLogs = allLogs.filter(l => l.date.startsWith(monthPrefix));
+    const monthTotal = monthLogs.reduce((acc, l) => acc + (Number(l.total) || 0), 0);
+    document.getElementById('cal-month-summary').textContent = `작업 ${monthLogs.length}건 · 합계 ${monthTotal.toLocaleString()}원`;
+
+    const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+    const lastDate = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const today = todayStr();
+
+    let html = '';
+    for (let i = 0; i < firstDay; i++) {
+      html += `<div class="cal-cell bg-slate-50/70 p-1"></div>`;
+    }
+
+    for (let day = 1; day <= lastDate; day++) {
+      const dateStr = `${monthPrefix}-${String(day).padStart(2, '0')}`;
+      const dayLogs = monthLogs.filter(l => l.date === dateStr);
+      const daySum = dayLogs.reduce((acc, l) => acc + (Number(l.total) || 0), 0);
+      const isToday = dateStr === today;
+      const dow = (firstDay + day - 1) % 7;
+      const numColor = dow === 0 ? 'text-rose-600' : (dow === 6 ? 'text-blue-600' : 'text-slate-800');
+
+      const badges = dayLogs.slice(0, 2).map(l => `
+        <div class="truncate text-[9px] font-extrabold px-1 py-0.5 rounded bg-blue-700 text-white leading-tight">${l.company}</div>
+      `).join('');
+
+      html += `
+        <button type="button" onclick="openWorkModal('${dateStr}')" class="cal-cell w-full text-left p-1.5 flex flex-col justify-between hover:bg-amber-50/70 ${isToday ? 'bg-amber-50 ring-2 ring-inset ring-amber-400' : 'bg-white'}">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-xs font-extrabold ${numColor}">${day}</span>
+            ${dayLogs.some(l => l.signed) ? '<span class="text-[10px] text-emerald-600 font-black">✓</span>' : ''}
+          </div>
+          <div class="space-y-0.5 w-full my-0.5">${badges}</div>
+          ${dayLogs.length > 0 ? `<div class="text-[9px] font-extrabold text-blue-800 truncate">${Math.round(daySum / 10000)}만</div>` : '<div class="h-3"></div>'}
+        </button>
+      `;
+    }
+
+    const totalCells = firstDay + lastDate;
+    const remainder = totalCells % 7;
+    if (remainder > 0) {
+      for (let i = remainder; i < 7; i++) {
+        html += `<div class="cal-cell bg-slate-50/70 p-1"></div>`;
+      }
+    }
+    grid.innerHTML = html;
+  }
+
+  function renderExistingLogsInModal(dateStr) {
+    const box = document.getElementById('wm-existing-list');
+    if (!box) return;
+    const dayLogs = getLogs().filter(l => l.date === dateStr);
+    if (dayLogs.length === 0) {
+      box.innerHTML = '';
+      return;
+    }
+    box.innerHTML = dayLogs.map(l => `
+      <div class="p-3 rounded-xl bg-slate-100 border border-slate-300 space-y-2">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="text-xs font-extrabold text-slate-900">${l.company} <span class="text-slate-500 font-semibold">· ${l.site}</span></div>
+            <div class="text-[11px] text-slate-600 mt-0.5">${l.detail} (${l.timeLabel}) · ${Number(l.total || 0).toLocaleString()}원</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${l.signed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${l.signed ? '서명완료' : '서명대기'}</span>
+        </div>
+        <div class="flex gap-1.5">
+          <button type="button" onclick="startEditWorkLog('${l.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-[11px] font-extrabold text-slate-800">✏️ 수정</button>
+          <button type="button" onclick="openCertModal('${l.id}')" class="px-2.5 py-1.5 rounded-lg bg-blue-700 text-white text-[11px] font-extrabold">✍️ 작업확인서</button>
+          <button type="button" onclick="deleteWorkLog('${l.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-[11px] font-extrabold">삭제</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function resetWorkFormOnly() {
+    const dateVal = document.getElementById('wm-date-val').value || todayStr();
+    const biz = getBizInfo();
+    document.getElementById('wm-edit-id').value = '';
+    document.getElementById('wm-form-mode-title').textContent = '+ 새 작업일지 기입';
+    document.getElementById('wm-cancel-edit-btn').classList.add('hidden');
+    document.getElementById('wm-date-input').value = dateVal;
+    document.getElementById('wm-company').value = '';
+    document.getElementById('wm-client-manager').value = '';
+    document.getElementById('wm-client-phone').value = '';
+    document.getElementById('wm-site').value = '';
+    document.getElementById('wm-detail').value = '';
+    document.getElementById('wm-equip-no').value = biz.equip || (currentUser && currentUser.equip) || '03LC/002나6289';
+    document.getElementById('wm-owner-name').value = biz.owner || (currentUser && currentUser.name) || '박민욱';
+    document.getElementById('wm-owner-phone').value = biz.phone || (currentUser && currentUser.phone) || '010-5713-8005';
+    document.getElementById('wm-unit-price').value = '700000';
+    selectWorkSlot('full');
+    selectVatMode('excl');
+    recalcWorkAmount();
+  }
+
+  function openWorkModal(dateStr) {
+    const targetDate = dateStr || todayStr();
+    document.getElementById('wm-date-title').textContent = targetDate;
+    document.getElementById('wm-date-val').value = targetDate;
+
+    const companies = [...new Set(getLogs().map(l => l.company).filter(Boolean))];
+    document.getElementById('company-datalist').innerHTML = companies.map(c => `<option value="${c}"></option>`).join('');
+
+    renderExistingLogsInModal(targetDate);
+    resetWorkFormOnly();
+    document.getElementById('work-modal').classList.remove('hidden');
+    pushNavState({ modal: 'work', date: targetDate });
+  }
+
+  function startEditWorkLog(logId) {
+    const log = getLogs().find(l => l.id === logId);
+    if (!log) return;
+    document.getElementById('wm-edit-id').value = log.id;
+    document.getElementById('wm-form-mode-title').textContent = '✏️ 작업일지 수정 중';
+    document.getElementById('wm-cancel-edit-btn').classList.remove('hidden');
+    document.getElementById('wm-date-input').value = log.date;
+    document.getElementById('wm-company').value = log.company;
+    document.getElementById('wm-client-manager').value = log.clientManager || '';
+    document.getElementById('wm-client-phone').value = log.clientPhone || '';
+    document.getElementById('wm-site').value = log.site || '';
+    document.getElementById('wm-detail').value = log.detail || '';
+    document.getElementById('wm-equip-no').value = log.equipNo || '03LC/002나6289';
+    document.getElementById('wm-owner-name').value = log.ownerName || '박민욱';
+    document.getElementById('wm-owner-phone').value = log.ownerPhone || '010-5713-8005';
+    document.getElementById('wm-unit-price').value = String(log.unitPrice || 700000);
+    selectWorkSlot(log.slot || 'full');
+    selectVatMode(log.vatMode || 'excl');
+    recalcWorkAmount();
+  }
+
+  function deleteWorkLog(logId) {
+    showConfirmBox('이 작업일지 내역을 삭제할까요?', () => {
+      const targetDate = document.getElementById('wm-date-val').value;
+      const next = getLogs().filter(l => l.id !== logId);
+      setLogs(next);
+      renderExistingLogsInModal(targetDate);
+      renderCalendar();
+      showToast('작업일지가 삭제되었습니다.');
+    });
+  }
+
+  function selectWorkSlot(slot) {
+    document.getElementById('wm-slot').value = slot;
+    const map = { full: 'btn-slot-full', am: 'btn-slot-am', pm: 'btn-slot-pm' };
+    Object.entries(map).forEach(([k, id]) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.className = k === slot
+        ? 'py-2.5 px-1 rounded-xl border-2 border-blue-700 bg-blue-50 text-blue-900 font-extrabold text-xs text-center'
+        : 'py-2.5 px-1 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-extrabold text-xs text-center';
+    });
+    recalcWorkAmount();
+  }
+
+  function selectVatMode(mode) {
+    document.getElementById('wm-vat-mode').value = mode;
+    const map = { excl: 'btn-vat-excl', incl: 'btn-vat-incl', none: 'btn-vat-none' };
+    Object.entries(map).forEach(([k, id]) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.className = k === mode
+        ? 'py-2.5 px-1 rounded-xl border-2 border-blue-700 bg-blue-50 text-blue-900 font-extrabold text-xs text-center'
+        : 'py-2.5 px-1 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-extrabold text-xs text-center';
+    });
+    recalcWorkAmount();
+  }
+
+  function recalcWorkAmount() {
+    const unitPrice = Number(document.getElementById('wm-unit-price').value) || 0;
+    const slot = document.getElementById('wm-slot').value || 'full';
+    const vatMode = document.getElementById('wm-vat-mode').value || 'excl';
+    const days = slot === 'full' ? 1 : 0.5;
+    const base = Math.round(unitPrice * days);
+
+    let supply = base;
+    let vat = 0;
+    let total = base;
+
+    if (vatMode === 'excl') {
+      supply = base;
+      vat = Math.round(supply * 0.1);
+      total = supply + vat;
+    } else if (vatMode === 'incl') {
+      total = base;
+      supply = Math.round(total / 1.1);
+      vat = total - supply;
+    }
+
+    document.getElementById('wm-calc-supply').textContent = `${supply.toLocaleString()}원`;
+    document.getElementById('wm-calc-vat').textContent = `${vat.toLocaleString()}원`;
+    document.getElementById('wm-calc-total').textContent = `${total.toLocaleString()}원`;
+    return { unitPrice, slot, days, vatMode, supply, vat, total };
+  }
+
+  function saveWorkLog(openCertAfter) {
+    const editId = document.getElementById('wm-edit-id').value;
+    const dateVal = document.getElementById('wm-date-input').value || document.getElementById('wm-date-val').value || todayStr();
+    const company = document.getElementById('wm-company').value.trim();
+    if (!company) {
+      showToast('업체명(거래처)을 입력해 주세요.');
+      return;
+    }
+    const calc = recalcWorkAmount();
+    const timeLabelMap = {
+      full: '08:00~17:00 (1일)',
+      am: '08:00~12:00 (오전 4h)',
+      pm: '13:00~17:00 (오후 4h)'
+    };
+    const logs = getLogs();
+    const existingIdx = editId ? logs.findIndex(l => l.id === editId) : -1;
+    const prev = existingIdx > -1 ? logs[existingIdx] : null;
+
+    const record = normalizeWorkLog({
+      id: prev ? prev.id : ('w_' + Date.now()),
+      date: dateVal,
+      company,
+      clientManager: document.getElementById('wm-client-manager').value.trim(),
+      clientPhone: document.getElementById('wm-client-phone').value.trim(),
+      site: document.getElementById('wm-site').value.trim() || '현장명 미기재',
+      detail: document.getElementById('wm-detail').value.trim() || '굴삭기 작업',
+      equipNo: document.getElementById('wm-equip-no').value.trim() || '03LC/002나6289',
+      ownerName: document.getElementById('wm-owner-name').value.trim() || '박민욱',
+      ownerPhone: document.getElementById('wm-owner-phone').value.trim() || '010-5713-8005',
+      slot: calc.slot,
+      days: calc.days,
+      timeLabel: timeLabelMap[calc.slot] || '08:00~17:00 (1일)',
+      unitPrice: calc.unitPrice,
+      vatMode: calc.vatMode,
+      supply: calc.supply,
+      vat: calc.vat,
+      total: calc.total,
+      signed: prev ? prev.signed : false,
+      supSig: prev ? prev.supSig : '',
+      cliSig: prev ? prev.cliSig : ''
+    }, existingIdx > -1 ? existingIdx : 0);
+
+    if (existingIdx > -1) {
+      logs[existingIdx] = record;
+    } else {
+      logs.unshift(record);
+    }
+    setLogs(logs);
+
+    document.getElementById('wm-date-val').value = dateVal;
+    document.getElementById('wm-date-title').textContent = dateVal;
+    renderExistingLogsInModal(dateVal);
+    resetWorkFormOnly();
+    renderCalendar();
+    showToast('작업일지가 저장되었습니다.');
+
+    if (openCertAfter) {
+      openCertModal(record.id);
+    }
+  }
+
+  function buildRedStampSvg(ownerName) {
+    const clean = (ownerName || '박민욱').trim().slice(0, 4);
+    return `
+      <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="28" fill="none" stroke="#dc2626" stroke-width="3.2"/>
+        <circle cx="32" cy="32" r="23" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+        <text x="32" y="36" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="900">${clean}</text>
+      </svg>
+    `;
+  }
+
+  function initStatementTab() {
+    const logs = getLogs();
+    const monthInput = document.getElementById('stmt-month');
+    if (!monthInput.value) {
+      monthInput.value = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
+    }
+    const companies = [...new Set(logs.map(l => l.company).filter(Boolean))];
+    const sel = document.getElementById('stmt-company');
+    const prevVal = sel.value;
+    if (companies.length === 0) {
+      sel.innerHTML = `<option value="">등록된 거래처 없음</option>`;
+    } else {
+      sel.innerHTML = companies.map(c => `<option value="${c}">${c}</option>`).join('');
+      if (prevVal && companies.includes(prevVal)) sel.value = prevVal;
+    }
+    renderStatement();
+  }
+
+  function renderStatement() {
+    const company = document.getElementById('stmt-company').value;
+    const monthVal = document.getElementById('stmt-month').value || `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
+    const [yy, mm] = monthVal.split('-').map(Number);
+    const lastDay = new Date(yy || 2026, mm || 12, 0).getDate();
+    const biz = getBizInfo();
+
+    const filtered = getLogs()
+      .filter(l => l.date.startsWith(monthVal) && (!company || l.company === company))
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    document.getElementById('stmt-doc-no').textContent = `${yy || 2026}-${String(mm || 12).padStart(2, '0')}`;
+    document.getElementById('stmt-count-label').textContent = `${filtered.length}건`;
+    document.getElementById('stmt-date-label').textContent = `${yy || 2026} 년 ${mm || 12} 월 ${lastDay} 일`;
+    document.getElementById('stmt-client-name').textContent = company || '거래처 선택';
+
+    document.getElementById('stmt-sup-regno').textContent = biz.regNo;
+    document.getElementById('stmt-sup-company').textContent = biz.company;
+    document.getElementById('stmt-sup-owner').textContent = biz.owner;
+    document.getElementById('stmt-stamp-box').innerHTML = buildRedStampSvg(biz.owner);
+    document.getElementById('stmt-sup-addr').textContent = biz.address;
+    document.getElementById('stmt-sup-biztype').textContent = biz.bizType;
+    document.getElementById('stmt-sup-bizitem').textContent = biz.bizItem;
+    document.getElementById('stmt-sup-phone').textContent = biz.phone;
+    document.getElementById('stmt-bank-info').textContent = biz.bankAccount || '계좌번호 미등록';
+
+    const sumSupply = filtered.reduce((a, b) => a + (Number(b.supply) || 0), 0);
+    const sumVat = filtered.reduce((a, b) => a + (Number(b.vat) || 0), 0);
+    const sumTotal = filtered.reduce((a, b) => a + (Number(b.total) || 0), 0);
+
+    document.getElementById('stmt-top-raw').textContent = sumTotal.toLocaleString().replace(/,/g, '');
+    document.getElementById('stmt-top-formatted').textContent = sumTotal.toLocaleString();
+    document.getElementById('stmt-sum-supply').textContent = sumSupply.toLocaleString();
+    document.getElementById('stmt-sum-vat').textContent = sumVat.toLocaleString();
+
+    const rowsHtml = [];
+    filtered.forEach(item => {
+      const parts = (item.date || '').split('-');
+      const md = parts.length === 3 ? `${parts[1]}/${parts[2]}` : item.date;
+      const spec = (item.equipNo || '03LC').split('/')[0].trim() || '03LC';
+      rowsHtml.push(`
+        <tr class="text-slate-900">
+          <td class="border border-slate-900 py-2 px-0.5 text-center align-middle font-bold whitespace-nowrap">${md}</td>
+          <td class="border border-slate-900 py-2 px-1 text-center align-middle font-bold leading-snug break-words">장비대<br/><span class="font-normal">(${item.site || item.detail})</span></td>
+          <td class="border border-slate-900 py-2 px-0.5 text-center align-middle font-bold whitespace-nowrap">${spec}</td>
+          <td class="border border-slate-900 py-2 px-0.5 text-center align-middle font-bold whitespace-nowrap">${item.days || 1}</td>
+          <td class="border border-slate-900 py-2 px-1 text-right align-middle whitespace-nowrap">${Number(item.unitPrice || 0).toLocaleString()}</td>
+          <td class="border border-slate-900 py-2 px-1 text-right align-middle font-extrabold whitespace-nowrap">${Number(item.supply || 0).toLocaleString()}</td>
+          <td class="border border-slate-900 py-2 px-1 text-right align-middle whitespace-nowrap">${Number(item.vat || 0).toLocaleString()}</td>
+        </tr>
+      `);
+    });
+
+    const minRows = 5;
+    for (let i = filtered.length; i < minRows; i++) {
+      rowsHtml.push(`
+        <tr class="h-8 text-slate-400">
+          <td class="border border-slate-900 py-1.5 px-0.5"></td>
+          <td class="border border-slate-900 py-1.5 px-1"></td>
+          <td class="border border-slate-900 py-1.5 px-0.5"></td>
+          <td class="border border-slate-900 py-1.5 px-0.5"></td>
+          <td class="border border-slate-900 py-1.5 px-1"></td>
+          <td class="border border-slate-900 py-1.5 px-1 text-right">-</td>
+          <td class="border border-slate-900 py-1.5 px-1 text-right">-</td>
+        </tr>
+      `);
+    }
+
+    document.getElementById('stmt-tbody').innerHTML = rowsHtml.join('');
+  }
+
+  async function saveStatementAsImage() {
+    const area = document.getElementById('statement-capture-area');
+    const canvas = await html2canvas(area, { scale: 2, backgroundColor: '#ffffff' });
+    const link = document.createElement('a');
+    link.download = `거래명세서_${document.getElementById('stmt-client-name').textContent}_${document.getElementById('stmt-month').value}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('거래명세서 이미지가 저장되었습니다.');
+  }
+
+  async function shareStatementImage() {
+    const area = document.getElementById('statement-capture-area');
+    const canvas = await html2canvas(area, { scale: 2, backgroundColor: '#ffffff' });
+    canvas.toBlob(async (blob) => {
+      if (!blob) return;
+      const fileName = `거래명세서_${document.getElementById('stmt-client-name').textContent}.png`;
+      const file = new File([blob], fileName, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: '거래명세서' });
+          return;
+        } catch (e) {}
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      showToast('이미지가 저장되었습니다. 카톡/문자 첨부로 공유해 주세요.');
+    });
+  }
+
+  function sendStatementSmsText() {
+    const company = document.getElementById('stmt-client-name').textContent;
+    const monthVal = document.getElementById('stmt-month').value;
+    const totalStr = document.getElementById('stmt-top-formatted').textContent;
+    const bankStr = document.getElementById('stmt-bank-info').textContent;
+    const msg = `[${monthVal} 거래명세서 안내]\n수신: ${company} 귀하\n합계금액: ${totalStr}원\n입금계좌: ${bankStr}`;
+    const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
+    window.location.href = `sms:${sep}body=${encodeURIComponent(msg)}`;
+  }
+
+  function initSalesTab() {
+    const mEl = document.getElementById('sales-month-filter');
+    if (!mEl.value) {
+      mEl.value = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
+    }
+    renderSales();
+  }
+
+  function renderSales() {
+    const monthVal = document.getElementById('sales-month-filter').value || `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
+    const list = getLogs().filter(l => l.date.startsWith(monthVal));
+
+    const sumSupply = list.reduce((a, b) => a + (Number(b.supply) || 0), 0);
+    const sumVat = list.reduce((a, b) => a + (Number(b.vat) || 0), 0);
+    const sumTotal = list.reduce((a, b) => a + (Number(b.total) || 0), 0);
+
+    document.getElementById('sales-supply-amt').textContent = `${sumSupply.toLocaleString()}원`;
+    document.getElementById('sales-vat-amt').textContent = `${sumVat.toLocaleString()}원`;
+    document.getElementById('sales-total-amt').textContent = `${sumTotal.toLocaleString()}원`;
+
+    const grouped = {};
+    list.forEach(item => {
+      const key = item.company || '거래처 미기재';
+      if (!grouped[key]) {
+        grouped[key] = { company: key, count: 0, days: 0, supply: 0, vat: 0, total: 0 };
+      }
+      grouped[key].count += 1;
+      grouped[key].days += Number(item.days) || 1;
+      grouped[key].supply += Number(item.supply) || 0;
+      grouped[key].vat += Number(item.vat) || 0;
+      grouped[key].total += Number(item.total) || 0;
+    });
+
+    const companies = Object.values(grouped).sort((a, b) => b.total - a.total);
+    const container = document.getElementById('sales-company-list');
+    if (companies.length === 0) {
+      container.innerHTML = `<div class="text-xs text-slate-400 text-center py-6">해당 월 매출 내역이 없습니다.</div>`;
+      return;
+    }
+
+    container.innerHTML = companies.map(c => `
+      <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-sm font-extrabold text-slate-900">${c.company}</div>
+          <div class="text-[11px] font-semibold text-slate-500 mt-0.5">누적 ${c.days}일 (${c.count}건) · 공급가 ${c.supply.toLocaleString()}원 · 세액 ${c.vat.toLocaleString()}원</div>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-sm font-black text-blue-800">${c.total.toLocaleString()}원</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderMembersView() {
+    document.getElementById('sido-scroll').innerHTML = SIDO_LIST.map(s => `
+      <button type="button" onclick="selectSido('${s}')" class="px-3 py-1.5 rounded-full text-xs font-extrabold shrink-0 ${s === selectedSido ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-700'}">${s}</button>
+    `).join('');
+
+    const branches = BRANCH_MAP[selectedSido] || ['지회'];
+    if (!branches.includes(selectedBranch)) selectedBranch = branches[0];
+
+    document.getElementById('branch-scroll').innerHTML = branches.map(b => `
+      <button type="button" onclick="selectBranch('${b}')" class="px-3 py-1.5 rounded-full text-xs font-extrabold shrink-0 ${b === selectedBranch ? 'bg-slate-900 text-amber-300' : 'bg-slate-100 text-slate-700'}">${b}</button>
+    `).join('');
+
+    document.getElementById('division-scroll').innerHTML = DIVISIONS.map(d => `
+      <button type="button" onclick="selectDivision('${d}')" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold shrink-0 ${d === selectedDivision ? 'bg-amber-500 text-slate-950' : 'bg-slate-100 text-slate-600'}">${d}</button>
+    `).join('');
+
+    renderMembers();
+  }
+
+  function selectSido(s) {
+    selectedSido = s;
+    const branches = BRANCH_MAP[s] || ['지회'];
+    selectedBranch = branches[0];
+    renderMembersView();
+  }
+
+  function selectBranch(b) {
+    selectedBranch = b;
+    renderMembersView();
+  }
+
+  function selectDivision(d) {
+    selectedDivision = d;
+    renderMembers();
+  }
+
+  function renderMembers() {
+    const members = getMembers();
+    const branchMembers = members.filter(m => m.sido === selectedSido && m.branch === selectedBranch);
+    const adminCount = branchMembers.filter(m => m.isAdmin).length;
+    document.getElementById('branch-admin-quota-badge').textContent = `${selectedBranch} 관리자 지정 현황: ${adminCount} / 3명`;
+
+    const canManage = canManageBranch(selectedBranch);
+    document.getElementById('member-admin-actions').classList.toggle('hidden', !canManage);
+
+    const q = (document.getElementById('member-search').value || '').trim().toLowerCase();
+    const filtered = branchMembers.filter(m => {
+      const divOk = selectedDivision === '전체' || m.division === selectedDivision;
+      const qOk = !q ||
+        (m.name || '').toLowerCase().includes(q) ||
+        (m.address || '').toLowerCase().includes(q) ||
+        (m.equip || '').toLowerCase().includes(q) ||
+        (m.phone || '').toLowerCase().includes(q);
+      return divOk && qOk;
+    });
+
+    const container = document.getElementById('member-list-container');
+    if (filtered.length === 0) {
+      container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border border-slate-200">조건에 맞는 회원이 없습니다.</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(m => `
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-sm font-extrabold text-slate-900">${m.name}</span>
+            <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 text-[10px] font-bold">${m.division}</span>
+            ${m.isAdmin ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-extrabold">${m.roleTitle || '지회 관리자'}</span>` : ''}
+          </div>
+          <div class="text-xs text-slate-600 mt-1 font-semibold">${m.equip || '기종 미기재'} · ${m.address || ''}</div>
+          <div class="text-xs text-slate-500 mt-0.5 font-mono">${m.phone}</div>
+        </div>
+        <div class="flex flex-col gap-1.5 shrink-0">
+          <a href="tel:${m.phone}" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold text-center">📞 전화</a>
+          ${canManage ? `<button type="button" onclick="openEditMemberModal('${m.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">수정</button>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function setupCanvas(canvasId, strokeColor) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    ctx.strokeStyle = strokeColor || '#0f172a';
+    ctx.lineWidth = canvasId === 'zoom-sig-canvas' ? 6 : 3;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    let drawing = false;
+    const getPos = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches && e.touches[0];
+      const clientX = touch ? touch.clientX : e.clientX;
+      const clientY = touch ? touch.clientY : e.clientY;
+      return {
+        x: ((clientX - rect.left) / rect.width) * canvas.width,
+        y: ((clientY - rect.top) / rect.height) * canvas.height
+      };
+    };
+
+    canvas.onpointerdown = (e) => {
+      drawing = true;
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    };
+    canvas.onpointermove = (e) => {
+      if (!drawing) return;
+      const pos = getPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    };
+    canvas.onpointerup = () => {
+      if (!drawing) return;
+      drawing = false;
+      ctx.closePath();
+      if (canvasId !== 'zoom-sig-canvas') refreshCertSignStatus();
+    };
+    canvas.onpointercancel = () => {
+      drawing = false;
+    };
+  }
+
+  function clearPad(target) {
+    const id = target === 'sup' ? 'sig-sup' : 'sig-cli';
+    const canvas = document.getElementById(id);
+    if (!canvas) return;
+    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+    refreshCertSignStatus();
+  }
+
+  function saveMySignature() {
+    if (isCanvasEmpty('sig-sup')) {
+      showToast('먼저 공급자 서명칸에 서명해 주세요.');
+      return;
+    }
+    safeSet(KEYS.SIG, document.getElementById('sig-sup').toDataURL('image/png'));
+    showToast('내 서명이 저장되었습니다.');
+  }
+
+  function loadMySignature() {
+    const saved = safeGet(KEYS.SIG, null);
+    if (!saved) {
+      showToast('저장된 내 서명이 없습니다.');
+      return;
+    }
+    drawDataUrlToCanvas('sig-sup', saved);
+  }
+
+  function openZoomSign(target) {
+    activeZoomTarget = target;
+    const supName = (document.getElementById('cert-sup-sign-name')?.textContent || '공급자').trim();
+    const cliName = (document.getElementById('cert-cli-sign-name')?.textContent || '현장담당').trim();
+    document.getElementById('zoom-sign-title').textContent = target === 'sup'
+      ? `공급자 (${supName}) 서명`
+      : `공급받는자 (${cliName}) 서명`;
+    clearZoomPad();
+    setupCanvas('zoom-sig-canvas', '#ffffff');
+    document.getElementById('zoom-sign-modal').classList.remove('hidden');
+    pushNavState({ modal: 'zoom-sign', target });
+  }
+
+  function clearZoomPad() {
+    const zCanvas = document.getElementById('zoom-sig-canvas');
+    if (zCanvas) zCanvas.getContext('2d').clearRect(0, 0, zCanvas.width, zCanvas.height);
+  }
+
+  function confirmZoomSign() {
+    if (isCanvasEmpty('zoom-sig-canvas')) {
+      showToast('서명을 입력해 주세요.');
+      return;
+    }
+    const zCanvas = document.getElementById('zoom-sig-canvas');
+    const targetId = activeZoomTarget === 'sup' ? 'sig-sup' : 'sig-cli';
+    const destCanvas = document.getElementById(targetId);
+    const dCtx = destCanvas.getContext('2d');
+    dCtx.clearRect(0, 0, destCanvas.width, destCanvas.height);
+
+    const temp = document.createElement('canvas');
+    temp.width = zCanvas.width;
+    temp.height = zCanvas.height;
+    const tCtx = temp.getContext('2d');
+    tCtx.drawImage(zCanvas, 0, 0);
+    tCtx.globalCompositeOperation = 'source-in';
+    tCtx.fillStyle = '#0f172a';
+    tCtx.fillRect(0, 0, temp.width, temp.height);
+
+    dCtx.drawImage(temp, 0, 0, destCanvas.width, destCanvas.height);
+    document.getElementById('zoom-sign-modal').classList.add('hidden');
+    refreshCertSignStatus();
+    showToast('서명이 반영되었습니다.');
+  }
+
+  function isCanvasEmpty(canvasId) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return true;
+    const ctx = canvas.getContext('2d');
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    for (let i = 3; i < data.length; i += 4) {
+      if (data[i] > 10) return false;
+    }
+    return true;
+  }
+
+  function drawDataUrlToCanvas(canvasId, dataUrl) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!dataUrl) return;
+    const img = new Image();
+    img.onload = () => {
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      refreshCertSignStatus();
+    };
+    img.src = dataUrl;
+  }
+
+  function refreshCertSignStatus() {
+    const supHas = !isCanvasEmpty('sig-sup');
+    const cliHas = !isCanvasEmpty('sig-cli');
+    const supBadge = document.getElementById('status-sup-sig');
+    const cliBadge = document.getElementById('status-cli-sig');
+    if (supBadge) {
+      supBadge.textContent = supHas ? '공급자 서명: 완료 ✓' : '공급자 서명: 미완료';
+      supBadge.className = supHas
+        ? 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800'
+        : 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+    }
+    if (cliBadge) {
+      cliBadge.textContent = cliHas ? '공급받는자 서명: 완료 ✓' : '공급받는자 서명: 미완료';
+      cliBadge.className = cliHas
+        ? 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800'
+        : 'px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+    }
+  }
+
+  function openCertModal(logId) {
+    const log = getLogs().find(l => l.id === logId);
+    if (!log) {
+      showToast('대상 작업일지를 찾을 수 없습니다.');
+      return;
+    }
+    activeCertLogId = log.id;
+    document.getElementById('cert-date').textContent = log.date;
+    document.getElementById('cert-company').textContent = log.clientManager
+      ? `${log.company} (대리인: ${log.clientManager})`
+      : log.company;
+    document.getElementById('cert-site').textContent = log.site || '-';
+    document.getElementById('cert-time').textContent = log.timeLabel || '08:00~17:00 (1일)';
+    document.getElementById('cert-detail').textContent = log.detail || '-';
+    document.getElementById('cert-equip-no').textContent = log.equipNo || '-';
+    document.getElementById('cert-supplier').textContent = `${log.ownerName} (${log.ownerPhone})`;
+    const supSignerEl = document.getElementById('cert-sup-sign-name');
+    const cliSignerEl = document.getElementById('cert-cli-sign-name');
+    if (supSignerEl) supSignerEl.textContent = log.ownerName || '공급자';
+    if (cliSignerEl) cliSignerEl.textContent = log.clientManager || '현장담당';
+    document.getElementById('cert-amount').textContent = `${Number(log.total || 0).toLocaleString()}원`;
+    document.getElementById('cert-client-phone').value = log.clientPhone || '';
+
+    setupCanvas('sig-sup', '#0f172a');
+    setupCanvas('sig-cli', '#0f172a');
+    clearPad('sup');
+    clearPad('cli');
+
+    if (log.supSig) drawDataUrlToCanvas('sig-sup', log.supSig);
+    if (log.cliSig) drawDataUrlToCanvas('sig-cli', log.cliSig);
+
+    const savedBadge = document.getElementById('cert-final-saved-badge');
+    if (savedBadge) {
+      savedBadge.classList.toggle('hidden', !(log.signed && log.supSig && log.cliSig));
+    }
+    refreshCertSignStatus();
+
+    document.getElementById('cert-modal').classList.remove('hidden');
+    pushNavState({ modal: 'cert', logId });
+  }
+
+  function saveCertSignatures() {
+    if (!activeCertLogId) return;
+    const supHas = !isCanvasEmpty('sig-sup');
+    const cliHas = !isCanvasEmpty('sig-cli');
+    if (!supHas || !cliHas) {
+      showToast('공급자와 공급받는자 양쪽 서명을 모두 입력해 주세요.');
+      return;
+    }
+    const supData = document.getElementById('sig-sup').toDataURL('image/png');
+    const cliData = document.getElementById('sig-cli').toDataURL('image/png');
+    const phoneInput = document.getElementById('cert-client-phone').value.trim();
+
+    const logs = getLogs();
+    const idx = logs.findIndex(l => l.id === activeCertLogId);
+    if (idx > -1) {
+      logs[idx].supSig = supData;
+      logs[idx].cliSig = cliData;
+      logs[idx].signed = true;
+      if (phoneInput) logs[idx].clientPhone = phoneInput;
+      setLogs(logs);
+    }
+
+    const savedBadge = document.getElementById('cert-final-saved-badge');
+    if (savedBadge) savedBadge.classList.remove('hidden');
+    renderCalendar();
+    showToast('양쪽 서명이 최종 저장되었습니다.');
+  }
+
+  async function saveCertAsImage() {
+    const area = document.getElementById('print-area');
+    if (!area) return;
+    area.classList.add('cert-capturing');
+    try {
+      const canvas = await html2canvas(area, { scale: 2, backgroundColor: '#ffffff' });
+      const link = document.createElement('a');
+      link.download = `작업확인서_${document.getElementById('cert-date').textContent}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('작업확인서 이미지가 저장되었습니다.');
+    } finally {
+      area.classList.remove('cert-capturing');
+    }
+  }
+
+  function sendCertSms() {
+    const phone = (document.getElementById('cert-client-phone').value || '').replace(/[^0-9]/g, '');
+    const dateStr = document.getElementById('cert-date').textContent;
+    const company = document.getElementById('cert-company').textContent;
+    const site = document.getElementById('cert-site').textContent;
+    const amount = document.getElementById('cert-amount').textContent;
+    const msg = `[건설기계 작업확인서]\n일자: ${dateStr}\n업체: ${company}\n현장: ${site}\n금액: ${amount}`;
+    const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
+    window.location.href = `sms:${phone}${sep}body=${encodeURIComponent(msg)}`;
+  }
+
+  function openMyBizModal() {
+    const biz = getBizInfo();
+    document.getElementById('biz-regno').value = biz.regNo || '';
+    document.getElementById('biz-company').value = biz.company || '';
+    document.getElementById('biz-owner').value = biz.owner || '';
+    document.getElementById('biz-phone').value = biz.phone || '';
+    document.getElementById('biz-addr').value = biz.address || '';
+    document.getElementById('biz-type').value = biz.bizType || '';
+    document.getElementById('biz-item').value = biz.bizItem || '';
+    document.getElementById('biz-equip').value = biz.equip || '';
+    document.getElementById('biz-bank').value = biz.bankAccount || '';
+    document.getElementById('mybiz-modal').classList.remove('hidden');
+    pushNavState({ modal: 'mybiz' });
+  }
+
+  function saveMyBiz() {
+    const biz = {
+      regNo: document.getElementById('biz-regno').value.trim() || '308-27-0018',
+      company: document.getElementById('biz-company').value.trim() || '강산종합건기',
+      owner: document.getElementById('biz-owner').value.trim() || '박민욱',
+      phone: document.getElementById('biz-phone').value.trim() || '010-5713-8005',
+      address: document.getElementById('biz-addr').value.trim() || '경북 상주시 식산로 96',
+      bizType: document.getElementById('biz-type').value.trim() || '건설업',
+      bizItem: document.getElementById('biz-item').value.trim() || '건설기계임대업',
+      equip: document.getElementById('biz-equip').value.trim() || '03LC/002나6289',
+      bankAccount: document.getElementById('biz-bank').value.trim() || ''
+    };
+    safeSet(KEYS.BIZ, JSON.stringify(biz));
+    if (currentUser) {
+      currentUser.equip = biz.equip;
+      safeSet(KEYS.USER, JSON.stringify(currentUser));
+    }
+    document.getElementById('mybiz-modal').classList.add('hidden');
+    if (currentTab === 'statement') renderStatement();
+    showToast('내 사업자 기본정보가 저장되었습니다.');
+  }
+
+  function openAddMemberModal() {
+    if (!canManageBranch(selectedBranch)) {
+      showToast('소속 지회 관리자 권한이 필요합니다.');
+      return;
+    }
+    document.getElementById('mm-title').textContent = '+ 신규 회원 등록';
+    document.getElementById('mm-edit-id').value = '';
+    document.getElementById('mm-sido').value = selectedSido;
+    document.getElementById('mm-branch').value = selectedBranch;
+    document.getElementById('mm-name').value = '';
+    document.getElementById('mm-phone').value = '';
+    document.getElementById('mm-division').value = '03분과';
+    document.getElementById('mm-equip').value = '';
+    document.getElementById('mm-addr').value = '';
+    document.getElementById('mm-pw').value = generateRandom4DigitPw();
+    document.getElementById('mm-is-admin').checked = false;
+    document.getElementById('member-modal').classList.remove('hidden');
+    pushNavState({ modal: 'member-add' });
+  }
+
+  function openEditMemberModal(id) {
+    if (!canManageBranch(selectedBranch)) {
+      showToast('소속 지회 관리자 권한이 필요합니다.');
+      return;
+    }
+    const m = getMembers().find(item => item.id === id);
+    if (!m) return;
+    document.getElementById('mm-title').textContent = '✏️ 회원 정보 수정';
+    document.getElementById('mm-edit-id').value = m.id;
+    document.getElementById('mm-sido').value = m.sido || selectedSido;
+    document.getElementById('mm-branch').value = m.branch || selectedBranch;
+    document.getElementById('mm-name').value = m.name || '';
+    document.getElementById('mm-phone').value = m.phone || '';
+    document.getElementById('mm-division').value = m.division || '03분과';
+    document.getElementById('mm-equip').value = m.equip || '';
+    document.getElementById('mm-addr').value = m.address || '';
+    document.getElementById('mm-pw').value = m.password || generateRandom4DigitPw();
+    document.getElementById('mm-is-admin').checked = !!m.isAdmin;
+    document.getElementById('member-modal').classList.remove('hidden');
+    pushNavState({ modal: 'member-edit', id });
+  }
+
+  function saveMemberForm() {
+    const editId = document.getElementById('mm-edit-id').value;
+    const name = document.getElementById('mm-name').value.trim();
+    const phone = document.getElementById('mm-phone').value.trim();
+    const sido = document.getElementById('mm-sido').value;
+    const branch = document.getElementById('mm-branch').value;
+    const isAdmin = document.getElementById('mm-is-admin').checked;
+    if (!name || !phone) {
+      showToast('성명과 휴대폰번호를 입력해 주세요.');
+      return;
+    }
+    const members = getMembers();
+    const branchAdmins = members.filter(m => m.sido === sido && m.branch === branch && m.isAdmin && m.id !== editId);
+    if (isAdmin && branchAdmins.length >= 3) {
+      showToast(`${branch} 관리자는 최대 3명까지만 지정할 수 있습니다.`);
+      return;
+    }
+
+    const pw = (document.getElementById('mm-pw').value || '').trim() || generateRandom4DigitPw();
+    const record = {
+      id: editId || ('m_' + Date.now()),
+      memberNo: String(members.length + 1),
+      sido,
+      branch,
+      name,
+      phone,
+      loginId: phone.replace(/[^0-9]/g, ''),
+      password: pw,
+      division: document.getElementById('mm-division').value,
+      equip: document.getElementById('mm-equip').value.trim(),
+      address: document.getElementById('mm-addr').value.trim(),
+      isAdmin,
+      roleTitle: isAdmin ? '지회 관리자' : ''
+    };
+
+    if (editId) {
+      const idx = members.findIndex(m => m.id === editId);
+      if (idx > -1) members[idx] = record;
+    } else {
+      members.unshift(record);
+    }
+    setMembers(members);
+    document.getElementById('member-modal').classList.add('hidden');
+    renderMembers();
+    showToast(`저장 완료 (비밀번호: ${pw})`);
+  }
+
+  function openBulkModal() {
+    if (!canManageBranch(selectedBranch)) {
+      showToast('소속 지회 관리자 권한이 필요합니다.');
+      return;
+    }
+    document.getElementById('bulk-textarea').value = '';
+    document.getElementById('bulk-modal').classList.remove('hidden');
+    pushNavState({ modal: 'bulk' });
+  }
+
+  function handleCsvUpload(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      document.getElementById('bulk-textarea').value = String(reader.result || '');
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  function processBulkText() {
+    const raw = (document.getElementById('bulk-textarea').value || '').trim();
+    if (!raw) {
+      showToast('등록할 회원 데이터를 입력해 주세요.');
+      return;
+    }
+    const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const members = getMembers();
+    let added = 0;
+
+    lines.forEach(line => {
+      const cols = line.split(/\t|,/).map(c => c.trim());
+      const name = cols[0];
+      const phone = cols[1] || '';
+      if (!name || !phone) return;
+      const equip = cols[2] || '';
+      const addr = cols[3] || '';
+      const pw = generateRandom4DigitPw();
+      members.unshift({
+        id: 'm_bulk_' + Date.now() + '_' + added,
+        memberNo: String(members.length + 1),
+        sido: selectedSido,
+        branch: selectedBranch,
+        name,
+        phone,
+        loginId: phone.replace(/[^0-9]/g, ''),
+        password: pw,
+        division: equip.includes('25톤') ? '25톤분과' : (equip.includes('15톤') ? '15톤분과' : (equip.includes('06') ? '06분과' : '03분과')),
+        equip,
+        address: addr,
+        isAdmin: false,
+        roleTitle: ''
+      });
+      added += 1;
+    });
+
+    setMembers(members);
+    document.getElementById('bulk-modal').classList.add('hidden');
+    renderMembers();
+    showToast(`${added}명의 회원이 일괄 등록되었습니다.`);
+  }
+
+  function downloadIssuedAccountsCsv() {
+    const list = getMembers().filter(m => m.sido === selectedSido && m.branch === selectedBranch);
+    const rows = ['지회,성명,휴대폰번호,비밀번호,기종,지역'];
+    list.forEach(m => {
+      rows.push([m.branch, m.name, m.phone, m.password, `"${m.equip || ''}"`, `"${m.address || ''}"`].join(','));
+    });
+    const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${selectedBranch}_회원계정명단.csv`;
+    a.click();
+    showToast('계정명단 CSV 파일이 다운로드되었습니다.');
+  }
+
+  function getMarketItems() {
+    try {
+      const parsed = JSON.parse(safeGet(KEYS.MARKET, '[]') || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function renderMarket() {
+    const list = getMarketItems();
+    const box = document.getElementById('market-list');
+    if (list.length === 0) {
+      box.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border">등록된 매물이 없습니다.</div>`;
+      return;
+    }
+    box.innerHTML = list.map(item => `
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-900">${item.region || '지역 미기재'}</span>
+            <h3 class="text-sm font-extrabold text-slate-900 mt-1">${item.title}</h3>
+          </div>
+          <span class="text-sm font-black text-blue-800 shrink-0">${item.price}</span>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed">${item.desc || ''}</p>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+          <span>등록자: ${item.seller} (${item.date || ''})</span>
+          ${item.phone ? `<a href="tel:${item.phone}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-extrabold">📞 연락하기</a>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function openMarketModal() {
+    document.getElementById('mk-title').value = '';
+    document.getElementById('mk-price').value = '';
+    document.getElementById('mk-region').value = currentUser ? `${currentUser.sido} ${currentUser.branch}` : '';
+    document.getElementById('mk-desc').value = '';
+    document.getElementById('market-modal').classList.remove('hidden');
+    pushNavState({ modal: 'market' });
+  }
+
+  function saveMarketItem() {
+    const title = document.getElementById('mk-title').value.trim();
+    const price = document.getElementById('mk-price').value.trim() || '협의';
+    if (!title) {
+      showToast('매물명을 입력해 주세요.');
+      return;
+    }
+    const items = getMarketItems();
+    items.unshift({
+      id: 'mk_' + Date.now(),
+      title,
+      price,
+      region: document.getElementById('mk-region').value.trim() || '지역 미기재',
+      desc: document.getElementById('mk-desc').value.trim(),
+      seller: (currentUser && currentUser.name) || '회원',
+      phone: (currentUser && currentUser.phone) || '',
+      date: todayStr()
+    });
+    safeSet(KEYS.MARKET, JSON.stringify(items));
+    document.getElementById('market-modal').classList.add('hidden');
+    renderMarket();
+    showToast('중고 매물이 등록되었습니다.');
+  }
+
+  function getNotices() {
+    try {
+      const parsed = JSON.parse(safeGet(KEYS.NOTICE, '[]') || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function renderNotice() {
+    const branch = (currentUser && currentUser.branch) || '의성군지회';
+    document.getElementById('notice-branch-subtitle').textContent = `${branch} 주요 일정 및 안내`;
+    const list = getNotices();
+    const box = document.getElementById('notice-list');
+    if (list.length === 0) {
+      box.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border">등록된 공지사항이 없습니다.</div>`;
+      return;
+    }
+    box.innerHTML = list.map(n => `
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 text-[10px] font-extrabold">${n.branch || branch}</span>
+          <span class="text-[11px] text-slate-400">${n.date || ''}</span>
+        </div>
+        <h3 class="text-sm font-extrabold text-slate-900">${n.title}</h3>
+        <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line">${n.body}</p>
+        <div class="text-[11px] text-slate-400 pt-1">작성: ${n.author || '지회'}</div>
+      </div>
+    `).join('');
+  }
+
+  function openNoticeModal() {
+    document.getElementById('nt-title').value = '';
+    document.getElementById('nt-body').value = '';
+    document.getElementById('notice-modal').classList.remove('hidden');
+    pushNavState({ modal: 'notice' });
+  }
+
+  function saveNoticeItem() {
+    const title = document.getElementById('nt-title').value.trim();
+    const body = document.getElementById('nt-body').value.trim();
+    if (!title || !body) {
+      showToast('공지 제목과 내용을 입력해 주세요.');
+      return;
+    }
+    const items = getNotices();
+    items.unshift({
+      id: 'nt_' + Date.now(),
+      branch: (currentUser && currentUser.branch) || '의성군지회',
+      title,
+      body,
+      author: (currentUser && currentUser.name) || '관리자',
+      date: todayStr()
+    });
+    safeSet(KEYS.NOTICE, JSON.stringify(items));
+    document.getElementById('notice-modal').classList.add('hidden');
+    renderNotice();
+    showToast('공지사항이 게시되었습니다.');
+  }
+
+  window.addEventListener('DOMContentLoaded', function () {
+    setupAppIconManifest();
+    initData();
+    const savedUser = safeGet(KEYS.USER, null);
+    if (savedUser) {
+      try { enterApp(JSON.parse(savedUser)); } catch (e) {}
+    }
+  });
+</script>
+</body>
+</html>
+```
