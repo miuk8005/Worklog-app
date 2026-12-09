@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="(사)건사협 작업일지" />
-  <title>(사)건사협-건설기계사업자협의회 작업일지</title>
+  <meta name="apple-mobile-web-app-title" content="건설기계 스마트일지" />
+  <title>건설기계 스마트일지 - 작업일지 · 차계부 · 거래명세서</title>
   <link id="dynamic-favicon" rel="icon" type="image/png" href="./logo.png" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" href="./logo.png" />
-  <link id="dynamic-manifest" rel="manifest" href="" />
+  <link id="dynamic-manifest" rel="manifest" href="./manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -37,25 +37,80 @@
   <!-- ==================== 1. 로그인 화면 ==================== -->
   <div id="login-screen" class="min-h-screen bg-slate-900 text-white flex flex-col justify-between p-6">
     <div class="pt-4 text-center">
-      <div class="w-44 h-44 mx-auto mb-3 rounded-full shadow-2xl border-4 border-amber-400 flex items-center justify-center overflow-hidden" style="background-color:#ffffff;">
-        <img id="official-logo-img" src="./logo.png" alt="(사)건설기계사업자협의회 공식 로고" class="w-full h-full object-contain block" onerror="this.style.display='none'; document.getElementById('official-emblem-svg').classList.remove('hidden');" />
-        <svg id="official-emblem-svg" viewBox="0 0 260 260" class="hidden w-full h-full block" style="background-color:#1e3a8a;" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="130" cy="130" r="130" fill="#1e3a8a"/>
-          <circle cx="130" cy="64" r="30" fill="none" stroke="#ffffff" stroke-width="10" stroke-dasharray="10 6"/>
-          <circle cx="94" cy="128" r="30" fill="none" stroke="#ffffff" stroke-width="10" stroke-dasharray="10 6"/>
-          <circle cx="166" cy="128" r="30" fill="none" stroke="#ffffff" stroke-width="10" stroke-dasharray="10 6"/>
-          <path d="M 38,158 Q 130,204 222,158 L 228,184 Q 130,232 32,184 Z" fill="#1e3a8a" stroke="#ffffff" stroke-width="3.5"/>
-          <text x="130" y="188" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">(사)건설기계사업자협의회</text>
+      <div class="w-44 h-44 mx-auto mb-3 rounded-full shadow-2xl border-4 border-amber-400 flex items-center justify-center overflow-hidden" style="background-color:#0f296e;">
+        <img id="login-logo-img" src="./logo.png" alt="건설기계 스마트일지 마크" onerror="this.classList.add('hidden'); document.getElementById('official-emblem-svg').classList.remove('hidden');" class="w-full h-full object-cover block" />
+        <svg id="official-emblem-svg" viewBox="0 0 260 260" class="hidden w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="emblemBgGrad" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#1e40af"/>
+              <stop offset="65%" stop-color="#0f296e"/>
+              <stop offset="100%" stop-color="#091945"/>
+            </radialGradient>
+            <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="45%" stop-color="#e2e8f0"/>
+              <stop offset="80%" stop-color="#94a3b8"/>
+              <stop offset="100%" stop-color="#f8fafc"/>
+            </linearGradient>
+            <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="55%" stop-color="#e2e8f0"/>
+              <stop offset="100%" stop-color="#cbd5e1"/>
+            </linearGradient>
+            <g id="silver-gear">
+              <path d="M-4,-38 L4,-38 L6,-30 L11,-28 L16,-34 L22,-30 L19,-23 L23,-19 L30,-22 L34,-16 L28,-11 L30,-6 L38,-4 L38,4 L30,6 L28,11 L34,16 L30,22 L23,19 L19,23 L22,30 L16,34 L11,28 L6,30 L4,38 L-4,38 L-6,30 L-11,28 L-16,34 L-22,30 L-19,23 L-23,19 L-30,22 L-34,16 L-28,11 L-30,6 L-38,4 L-38,-4 L-30,-6 L-28,-11 L-34,-16 L-30,-22 L-23,-19 L-19,-23 L-22,-30 L-16,-34 L-11,-28 L-6,-30 Z" fill="url(#silverGrad)"/>
+              <circle cx="0" cy="0" r="23" fill="#0f296e"/>
+              <circle cx="0" cy="0" r="9.5" fill="url(#silverGrad)"/>
+              <circle cx="0" cy="0" r="4.5" fill="#0f296e"/>
+              <rect x="-2.2" y="-24" width="4.4" height="48" fill="url(#silverGrad)"/>
+              <rect x="-2.2" y="-24" width="4.4" height="48" fill="url(#silverGrad)" transform="rotate(60)"/>
+              <rect x="-2.2" y="-24" width="4.4" height="48" fill="url(#silverGrad)" transform="rotate(120)"/>
+            </g>
+          </defs>
+          <circle cx="130" cy="130" r="128" fill="url(#emblemBgGrad)" stroke="url(#silverGrad)" stroke-width="3.5"/>
+          <circle cx="130" cy="130" r="120" fill="none" stroke="url(#silverGrad)" stroke-width="1.3" opacity="0.75"/>
+          <path d="M 108,214 C 46,192 26,120 52,58 C 62,36 78,22 100,16" fill="none" stroke="url(#silverGrad)" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M 152,214 C 214,192 234,120 208,58 C 198,36 182,22 160,16" fill="none" stroke="url(#silverGrad)" stroke-width="3.2" stroke-linecap="round"/>
+          <g fill="url(#silverGrad)">
+            <path d="M 102,16 C 89,12 78,18 75,26 C 86,26 96,22 102,16 Z"/>
+            <path d="M 79,27 C 66,26 56,35 55,45 C 66,42 75,35 79,27 Z"/>
+            <path d="M 62,46 C 48,50 42,62 43,72 C 53,67 60,57 62,46 Z"/>
+            <path d="M 50,71 C 37,79 33,93 37,103 C 46,95 50,83 50,71 Z"/>
+            <path d="M 43,99 C 32,110 30,125 36,135 C 43,124 46,112 43,99 Z"/>
+            <path d="M 43,129 C 34,142 36,156 44,166 C 49,154 48,141 43,129 Z"/>
+            <path d="M 49,158 C 44,171 49,185 59,193 C 61,180 57,168 49,158 Z"/>
+            <path d="M 65,184 C 63,197 72,209 84,213 C 82,201 75,191 65,184 Z"/>
+          </g>
+          <g fill="url(#silverGrad)" transform="translate(260,0) scale(-1,1)">
+            <path d="M 102,16 C 89,12 78,18 75,26 C 86,26 96,22 102,16 Z"/>
+            <path d="M 79,27 C 66,26 56,35 55,45 C 66,42 75,35 79,27 Z"/>
+            <path d="M 62,46 C 48,50 42,62 43,72 C 53,67 60,57 62,46 Z"/>
+            <path d="M 50,71 C 37,79 33,93 37,103 C 46,95 50,83 50,71 Z"/>
+            <path d="M 43,99 C 32,110 30,125 36,135 C 43,124 46,112 43,99 Z"/>
+            <path d="M 43,129 C 34,142 36,156 44,166 C 49,154 48,141 43,129 Z"/>
+            <path d="M 49,158 C 44,171 49,185 59,193 C 61,180 57,168 49,158 Z"/>
+            <path d="M 65,184 C 63,197 72,209 84,213 C 82,201 75,191 65,184 Z"/>
+          </g>
+          <use href="#silver-gear" transform="translate(130, 62) scale(0.92)"/>
+          <use href="#silver-gear" transform="translate(94, 122) scale(0.92)"/>
+          <use href="#silver-gear" transform="translate(166, 122) scale(0.92)"/>
+          <path d="M 28,158 L 52,152 L 52,180 L 24,178 L 34,168 Z" fill="url(#ribbonGrad)" stroke="#0f296e" stroke-width="2"/>
+          <path d="M 232,158 L 208,152 L 208,180 L 236,178 L 226,168 Z" fill="url(#ribbonGrad)" stroke="#0f296e" stroke-width="2"/>
+          <path d="M 38,154 Q 130,200 222,154 L 228,182 Q 130,228 32,182 Z" fill="url(#ribbonGrad)" stroke="#0f296e" stroke-width="2.2"/>
+          <text x="130" y="185" text-anchor="middle" fill="#0f296e" font-size="14.5" font-weight="900" letter-spacing="-0.3">건설기계 스마트일지</text>
+          <path d="M 126,216 C 115,207 104,211 106,220 C 113,222 120,220 126,216 Z" fill="url(#silverGrad)"/>
+          <path d="M 134,216 C 145,207 156,211 154,220 C 147,222 140,220 134,216 Z" fill="url(#silverGrad)"/>
+          <rect x="125" y="213" width="10" height="8" rx="3" fill="url(#silverGrad)"/>
         </svg>
       </div>
       <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-2 border border-amber-400/30">
-        지회 관리자 승인 회원 · 지정 협력사 전용
+        승인 회원 · 지정 협력사 전용
       </span>
-      <h1 class="text-xl font-extrabold tracking-tight leading-snug text-white">
-        (사)건사협-건설기계사업자협의회<br/>
-        <span class="text-amber-400">작업일지 &amp; 거래명세서</span>
+      <h1 class="text-2xl font-extrabold tracking-tight leading-snug text-white">
+        건설기계 <span class="text-amber-400">스마트일지</span>
       </h1>
-      <p class="text-slate-400 text-xs mt-1.5">소속 지회 관리자에게 발급받은 아이디(휴대폰번호)로 로그인하세요.</p>
+      <p class="text-slate-300 text-xs font-bold mt-1">작업달력 · 차계부 · 전자작업확인서 · A4 거래명세서</p>
+      <p class="text-slate-400 text-[11px] mt-1">지회 관리자에게 발급받은 아이디(휴대폰번호)로 로그인하세요.</p>
     </div>
 
     <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 space-y-3.5 shadow-xl my-3">
@@ -100,17 +155,17 @@
         <button onclick="goBackStep()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-amber-300 shrink-0 active:scale-95">
           ← 뒤로
         </button>
-        <div class="w-8 h-8 rounded-full bg-white p-0.5 shrink-0 flex items-center justify-center overflow-hidden">
-          <img src="./logo.png" alt="로고" class="w-full h-full object-contain block" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+        <div class="w-8 h-8 rounded-full bg-[#0f296e] border border-amber-300 p-0.5 shrink-0 flex items-center justify-center overflow-hidden">
+          <img src="./logo.png" alt="마크" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover rounded-full" />
           <svg viewBox="0 0 260 260" class="hidden w-full h-full">
-            <circle cx="130" cy="130" r="130" fill="#1e3a8a"/>
-            <circle cx="130" cy="64" r="30" fill="none" stroke="#ffffff" stroke-width="10" stroke-dasharray="10 6"/>
-            <circle cx="94" cy="128" r="30" fill="none" stroke="#ffffff" stroke-width="10" stroke-dasharray="10 6"/>
-            <circle cx="166" cy="128" r="30" fill="none" stroke="#ffffff" stroke-width="10" stroke-dasharray="10 6"/>
+            <circle cx="130" cy="130" r="128" fill="#0f296e"/>
+            <circle cx="130" cy="64" r="30" fill="none" stroke="#e2e8f0" stroke-width="10" stroke-dasharray="10 6"/>
+            <circle cx="94" cy="128" r="30" fill="none" stroke="#e2e8f0" stroke-width="10" stroke-dasharray="10 6"/>
+            <circle cx="166" cy="128" r="30" fill="none" stroke="#e2e8f0" stroke-width="10" stroke-dasharray="10 6"/>
           </svg>
         </div>
         <div class="truncate">
-          <h1 class="text-xs font-extrabold truncate leading-tight">(사)건사협 작업일지</h1>
+          <h1 class="text-xs font-extrabold truncate leading-tight">건설기계 스마트일지</h1>
           <p id="header-user-badge" class="text-[10px] text-amber-300 font-semibold truncate">경북 의성군지회 · 박민욱</p>
         </div>
       </div>
@@ -411,7 +466,7 @@
         <div id="directory-member-filters" class="space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-extrabold text-slate-900">📇 (사)건사협 회원명부</h2>
+              <h2 class="text-base font-extrabold text-slate-900">📇 건설기계 스마트일지 회원명부</h2>
               <p id="branch-admin-quota-badge" class="text-xs font-bold text-blue-700 mt-0.5">의성군지회 관리자 지정 현황: 3 / 3명</p>
             </div>
             <div id="member-admin-actions" class="flex gap-1.5">
@@ -745,7 +800,7 @@
 
       <div id="print-area" class="border-2 border-slate-900 rounded-xl p-3.5 bg-white space-y-2 text-xs">
         <div class="text-center border-b-2 border-slate-900 pb-2">
-          <div class="text-[10px] font-bold text-blue-800">(사)건설기계사업자협의회 공식 양식</div>
+          <div class="text-[10px] font-bold text-blue-800">건설기계 스마트일지 전자확인서</div>
           <h4 class="text-lg font-black tracking-widest text-slate-900">건 설 기 계 작 업 확 인 서</h4>
         </div>
 
@@ -1099,7 +1154,7 @@
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-600 mb-1">회원 특별 할인·제휴 혜택 안내</label>
-        <input id="pt-benefit" type="text" placeholder="예: 건사협 회원 유압호스·출장수리 15% 할인" class="w-full px-3 py-2 rounded-xl border text-xs font-bold" />
+        <input id="pt-benefit" type="text" placeholder="예: 등록 회원 유압호스·출장수리 15% 할인" class="w-full px-3 py-2 rounded-xl border text-xs font-bold" />
       </div>
       <button onclick="savePartnerForm()" class="w-full py-3.5 rounded-xl bg-emerald-700 text-white font-extrabold text-sm">
         지정 협력사 승인 및 계정 발급
@@ -1278,35 +1333,6 @@
     INFO_SEEN: 'exc_pro_info_seen_v11_clean',
     BRANCH_TREE: 'exc_pro_branch_tree_v11_clean'
   };
-
-  function setupAppIconManifest() {
-    try {
-      const iconHref = './logo.png';
-      const fav = document.getElementById('dynamic-favicon');
-      const appleIcon = document.getElementById('dynamic-apple-icon');
-      const manifestLink = document.getElementById('dynamic-manifest');
-      if (fav) fav.href = iconHref;
-      if (appleIcon) appleIcon.href = iconHref;
-
-      if (manifestLink && typeof Blob !== 'undefined' && typeof URL !== 'undefined') {
-        const manifestObj = {
-          name: '(사)건사협-건설기계사업자협의회 작업일지',
-          short_name: '(사)건사협 작업일지',
-          start_url: './',
-          display: 'standalone',
-          orientation: 'portrait',
-          background_color: '#0f172a',
-          theme_color: '#0f172a',
-          icons: [
-            { src: iconHref, sizes: '192x192', type: 'image/png', purpose: 'any' },
-            { src: iconHref, sizes: '512x512', type: 'image/png', purpose: 'any' }
-          ]
-        };
-        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        manifestLink.href = URL.createObjectURL(blob);
-      }
-    } catch (e) {}
-  }
 
   function safeGet(key, fallback) {
     try {
@@ -3973,7 +3999,9 @@
   }
 
   window.addEventListener('DOMContentLoaded', function () {
-    setupAppIconManifest();
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    }
     initData();
     const savedUser = safeGet(KEYS.USER, null);
     if (savedUser) {
