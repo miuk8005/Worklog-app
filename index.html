@@ -126,21 +126,6 @@
       <button onclick="handleLogin()" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-slate-950 font-extrabold text-lg shadow-lg transition">
         로그인하기
       </button>
-
-      <div class="pt-2.5 border-t border-slate-700">
-        <p class="text-[11px] text-slate-400 text-center mb-2">▼ 바로 눌러서 기능 체험하기</p>
-        <div class="grid grid-cols-3 gap-1.5">
-          <button onclick="quickDemoLogin('member')" class="py-2.5 px-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-[11px] font-extrabold text-slate-100 border border-slate-600">
-            🚜 일반회원
-          </button>
-          <button onclick="quickDemoLogin('branch_admin')" class="py-2.5 px-1.5 rounded-xl bg-blue-900/80 hover:bg-blue-800 text-[11px] font-extrabold text-white border border-blue-500/50">
-            🔑 지회관리자
-          </button>
-          <button onclick="quickDemoLogin('partner')" class="py-2.5 px-1.5 rounded-xl bg-emerald-900/80 hover:bg-emerald-800 text-[11px] font-extrabold text-emerald-200 border border-emerald-500/50">
-            🤝 지정협력사
-          </button>
-        </div>
-      </div>
     </div>
 
     <p class="text-center text-[11px] text-slate-500 pb-2">
@@ -1861,60 +1846,6 @@
     }
 
     showToast('등록된 회원 또는 지정 협력사 정보가 일치하지 않습니다.\n지회 관리자에게 발급받은 아이디·비밀번호를 확인해 주세요.');
-  }
-
-  function quickDemoLogin(role) {
-    const members = getMembers();
-    if (role === 'branch_admin') {
-      const adminUser = members.find(m => isSuperAdminUser(m)) || members.find(m => m.isAdmin) || {
-        id: 'demo_admin',
-        sido: '경북',
-        branch: '의성군지회',
-        name: '박민욱',
-        phone: '010-5713-8005',
-        equip: '',
-        isAdmin: true,
-        isSuperAdmin: true,
-        roleTitle: '총괄 관리자 · 의성군지회 사무장',
-        roleType: 'member'
-      };
-      enterApp({ ...adminUser, roleType: 'member' });
-      showToast('지회 관리자 체험으로 접속했습니다.');
-    } else if (role === 'partner') {
-      const partners = getPartners();
-      const pt = partners[0] || {
-        id: 'demo_partner',
-        sido: '경북',
-        branch: '의성군지회',
-        companyName: '지정협력사(체험)',
-        ownerName: '담당자',
-        phone: '010-0000-0000'
-      };
-      enterApp({
-        id: pt.id,
-        sido: pt.sido || '경북',
-        branch: pt.branch || '의성군지회',
-        name: pt.ownerName,
-        companyName: pt.companyName,
-        phone: pt.phone,
-        isAdmin: false,
-        roleType: 'partner'
-      });
-      showToast('지정 협력사 체험으로 접속했습니다. 정보공유 탭에서 홍보글 작성이 가능합니다.');
-    } else {
-      enterApp({
-        id: 'demo_member_park',
-        sido: '경북',
-        branch: '의성군지회',
-        name: '박민욱',
-        phone: '010-5713-8005',
-        equip: '',
-        isAdmin: false,
-        roleTitle: '',
-        roleType: 'member'
-      });
-      showToast('일반회원 체험으로 접속했습니다.');
-    }
   }
 
   function logout() {
